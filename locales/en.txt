@@ -203,7 +203,12 @@ adoption.title.part1 = SV2
 adoption.title.part2 = Adoption
 adoption.subtitle = Tested and deployed by industry leaders across hardware, firmware, and pool infrastructure.
 adoption.live.blocks = Blocks mined with Stratum V2
+adoption.live.blocks.title = Stratum V2 blocks
+adoption.live.start = Tracking start block
+adoption.live.since = since block {n}
 adoption.live.leaderboard = Pools ranked by Stratum V2 blocks
+adoption.live.leaderboard.title = Leaderboard
+adoption.live.count = one:{n} block|other:{n} blocks
 
 # Adoption Categories
 adoption.category.hardware = Hardware & Firmware

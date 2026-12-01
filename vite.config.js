@@ -19,6 +19,16 @@ const SPEC_CONTENT_LABEL = 'content/specification';
 const SPEC_DIST_CONTENT_PATH = join('dist', 'content', 'specification');
 const SPEC_PUBLIC_BASE_PATH = '/content/specification';
 
+// Live block stats: in production the host passes /sv2blocks-data/summary.json on to sv2blocks.com
+// (public/_redirects). The dev and preview servers do the same here.
+const SV2BLOCKS_DATA_PROXY = {
+  '/sv2blocks-data': {
+    target: 'https://sv2blocks.com',
+    changeOrigin: true,
+    rewrite: (path) => path.replace(/^\/sv2blocks-data/, '/data')
+  }
+};
+
 export default defineConfig({
   root: '.',
   publicDir: 'public',
@@ -39,10 +49,13 @@ export default defineConfig({
     open: true,
     middlewareMode: false,
     // Add middleware for blog routing in dev
-    proxy: {},
+    proxy: SV2BLOCKS_DATA_PROXY,
     fs: {
       strict: true
     }
+  },
+  preview: {
+    proxy: SV2BLOCKS_DATA_PROXY
   },
   plugins: [
     // i18n plugin - generates localized versions of index.html

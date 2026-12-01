@@ -202,7 +202,12 @@ adoption.title.part1 = SV2
 adoption.title.part2 = Внедрение
 adoption.subtitle = Проверено и внедрено лидерами отрасли в оборудовании, прошивках и инфраструктуре пулов.
 adoption.live.blocks = Блоки, добытые с помощью Stratum V2
+adoption.live.blocks.title = Блоки Stratum V2
+adoption.live.start = Начальный блок отслеживания
+adoption.live.since = с блока {n}
 adoption.live.leaderboard = Рейтинг пулов по блокам Stratum V2
+adoption.live.leaderboard.title = Рейтинг пулов
+adoption.live.count = one:{n} блок|few:{n} блока|many:{n} блоков|other:{n} блока
 
 # Категории внедрения
 adoption.category.hardware = Оборудование и прошивки

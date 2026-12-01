@@ -1347,26 +1347,55 @@
           <p data-i18n="adoption.subtitle">Tested and deployed by industry leaders across hardware, firmware, and pool infrastructure.</p>
         </div>
 
-        <!-- Live block stats: two small pages served by sv2blocks.com. Hidden until src/main.js sets their addresses, so nothing empty shows without JavaScript. -->
+        <!-- Live block stats from sv2blocks.com, drawn by src/sv2blocks-live.js. The data is read from this site's own address (/sv2blocks-data/summary.json, which the host passes on to sv2blocks.com: see public/_redirects), so the browser contacts no other site and nothing is framed. Hidden until there is data to show. -->
         <div class="adoption-live" data-sv2blocks hidden>
-          <iframe
-            class="adoption-live-frame adoption-live-chart"
-            data-widget="blocks"
-            title="Blocks mined with Stratum V2"
-            data-i18n-title="adoption.live.blocks"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-          ></iframe>
-          <iframe
-            class="adoption-live-frame adoption-live-board"
-            data-widget="leaderboard"
-            title="Pools ranked by Stratum V2 blocks"
-            data-i18n-title="adoption.live.leaderboard"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-          ></iframe>
+          <section class="live-cell live-cell-blocks" aria-label="Blocks mined with Stratum V2" data-i18n-aria-label="adoption.live.blocks">
+            <div class="live-card live-hero">
+              <div class="live-hero-head">
+                <div class="live-metric-heading">
+                  <h3 class="live-label" data-i18n="adoption.live.blocks.title">Stratum V2 blocks</h3>
+                  <details class="live-help" data-live="help">
+                    <summary aria-label="Tracking start block" data-i18n-aria-label="adoption.live.start"><span aria-hidden="true">i</span></summary>
+                    <p class="live-help-panel" data-live="since" data-i18n="adoption.live.since">since block {n}</p>
+                  </details>
+                </div>
+                <p class="live-number" data-live="total">-</p>
+              </div>
+              <div class="live-chart-wrap" dir="ltr" aria-hidden="true">
+                <div class="live-chart-scale" data-live="scale"></div>
+                <div class="live-chart" data-live="chart">
+                  <svg class="live-chart-layer live-chart-fade" viewBox="0 0 1000 300" preserveAspectRatio="none">
+                    <path class="live-chart-area" data-live="area" d="" />
+                  </svg>
+                  <svg class="live-chart-layer" viewBox="0 0 1000 300" preserveAspectRatio="none">
+                    <path class="live-chart-guides" data-live="guides" d="" vector-effect="non-scaling-stroke" />
+                    <path class="live-chart-line" data-live="line" d="" vector-effect="non-scaling-stroke" />
+                  </svg>
+                  <div class="live-chart-dot" data-live="dot"></div>
+                  <div class="live-chart-cursor" data-live="cursor" hidden></div>
+                  <div class="live-chart-dot" data-live="cursor-dot" hidden></div>
+                  <div class="live-chart-readout" data-live="readout" hidden></div>
+                </div>
+                <div class="live-chart-ticks" data-live="ticks"></div>
+              </div>
+              <p class="live-foot"><a class="live-link" dir="ltr" href="https://sv2blocks.com/" target="_blank" rel="noopener">sv2blocks ↗</a></p>
+            </div>
+          </section>
+          <section class="live-cell live-cell-board" data-live="board-card" aria-labelledby="live-board-title">
+            <div class="live-card live-board">
+              <div class="live-board-head">
+                <h3 class="live-title" id="live-board-title" data-i18n="adoption.live.leaderboard.title">Leaderboard</h3>
+                <div class="live-unit" data-live="unit" role="group" aria-label="BTC / USD" hidden>
+                  <button type="button" data-unit="BTC" aria-pressed="true">BTC</button>
+                  <button type="button" data-unit="USD" aria-pressed="false">USD</button>
+                </div>
+              </div>
+              <ol class="live-board-list" data-live="board" aria-label="Pools ranked by Stratum V2 blocks" data-i18n-aria-label="adoption.live.leaderboard"></ol>
+              <!-- Plural forms for a pool's block count, read by the script. -->
+              <span data-live="count-forms" data-i18n="adoption.live.count" hidden>one:{n} block|other:{n} blocks</span>
+              <p class="live-foot"><a class="live-link" dir="ltr" href="https://sv2blocks.com/" target="_blank" rel="noopener">sv2blocks ↗</a></p>
+            </div>
+          </section>
         </div>
 
         <!-- Adoption Categories -->

@@ -6,3 +6,7 @@
 # Normalize missing trailing slashes
 /blog              /blog/          301
 /specification     /specification/ 301
+
+# Live block stats: the host fetches sv2blocks.com's data file and serves it from this site's own
+# address, so visitors' browsers never contact another domain (src/sv2blocks-live.js reads it).
+/sv2blocks-data/summary.json  https://sv2blocks.com/data/summary.json  200
