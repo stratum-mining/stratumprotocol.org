@@ -224,14 +224,18 @@ adopter.dmnd.desc = Пул в продакшене с поддержкой ша�
 adopter.nexuspool.desc = Соло-пул в продакшене
 adopter.publicpool.desc = Соло-пул в продакшене
 adopter.pyblock.desc = Соло-пул в продакшене
+adopter.solocat.desc = Соло-пул в продакшене
+adopter.splashpool.desc = Соло-пул в продакшене
 adopter.luxor.desc = Ведётся работа по поддержке SV2
 adopter.foundry.desc = Ведётся работа по поддержке SV2
 adopter.arkpool.desc = Соло-пул в продакшене с выплатами через Ark
 adopter.marafoundation.desc = Промышленный соло-майнер в продакшене
+adopter.bassin.desc = Приложение для собственного соло-пула на Umbrel с поддержкой SV2
 adopter.braiinshashrate.desc = Маркетплейс хешрейта с поддержкой SV2-совместимых пулов
 adopter.hashlabs.desc = Площадка для прямого сравнения V1 и V2
 adopter.starkware.desc = Разработан прототип на базе Stratum V2 с доказательствами с нулевым разглашением
 adopter.pluto.desc = ПО для управления майнингом с поддержкой SV2 (в разработке)
+adopter.pogolo.desc = Соло-пул для локальной сети в продакшене
 adopter.umbrel.desc = Поддерживается приложение Stratum V2 UI
 
 # CTA внедрения

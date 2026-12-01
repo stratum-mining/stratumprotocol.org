@@ -225,14 +225,18 @@ adopter.dmnd.desc = In production pool, enabling miner selected templates
 adopter.nexuspool.desc = In production solo pool
 adopter.publicpool.desc = In production solo pool
 adopter.pyblock.desc = In production solo pool
+adopter.solocat.desc = In production solo pool
+adopter.splashpool.desc = In production solo pool
 adopter.luxor.desc = Work in progress towards SV2 support
 adopter.foundry.desc = Work in progress towards SV2 support
 adopter.arkpool.desc = In production solo pool with Ark payouts
 adopter.marafoundation.desc = In production industrial solo miner
+adopter.bassin.desc = Self-hosted solo pool app for Umbrel with SV2 support
 adopter.braiinshashrate.desc = Hashrate marketplace supporting SV2-compatible pools
 adopter.hashlabs.desc = Site of the head-to-head V1 vs V2 test
 adopter.starkware.desc = Developed a zero-knowledge-proof prototype built on Stratum V2
 adopter.pluto.desc = Working on mining management software implementing SV2 compatibility
+adopter.pogolo.desc = In production LAN solo pool
 adopter.umbrel.desc = Stratum V2 UI app supported
 
 # Adoption CTA
