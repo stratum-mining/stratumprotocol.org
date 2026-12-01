@@ -4397,11 +4397,15 @@ a.adopter-item {
 }
 
 /* Full-color adoption logos: cancel global invert in both modes */
+.adopter-logo .bassin-logo,
 .adopter-logo .braiins-hashrate-logo,
 .adopter-logo .nexuspool-logo,
+.adopter-logo .pogolo-logo,
 .adopter-logo .public-pool-logo,
 .adopter-logo .pyblock-pool-logo,
 .adopter-logo .pluto-logo,
+.adopter-logo .solo-cat-logo,
+.adopter-logo .splash-pool-logo,
 .adopter-logo .umbrel-logo,
 .adopter-logo .sv2-icon {
   filter: none !important;
