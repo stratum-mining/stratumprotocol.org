@@ -1,0 +1,522 @@
+/* Live Stratum V2 block stats in the Adoption section, drawn by sv2blocks-live.js.
+   Loaded with that script, so none of this is in the main stylesheet. The look is the one the
+   sv2blocks.com widgets have: the colours and sizes below are taken from that site. */
+
+.adoption-live {
+  --live-bg: #fafafa;
+  --live-fg: #171717;
+  --live-fg-secondary: rgba(23, 23, 23, 0.76);
+  --live-fg-muted: rgba(23, 23, 23, 0.66);
+  --live-accent: #0891b2;
+  --live-accent-text: #0c6680;
+  --live-accent-soft: rgba(8, 145, 178, 0.12);
+  --live-glass: rgba(255, 255, 255, 0.72);
+  --live-glass-border: rgba(24, 24, 27, 0.09);
+  --live-glass-border-strong: rgba(24, 24, 27, 0.18);
+  --live-glass-highlight: #ffffff;
+  --live-control: rgba(24, 24, 27, 0.06);
+  --live-control-active: #ffffff;
+  --live-tooltip: rgba(255, 255, 255, 0.97);
+  --live-shadow-tooltip: 0 12px 32px rgba(24, 24, 27, 0.07);
+  --live-mono: 'JetBrains Mono', ui-monospace, monospace;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 80rem;
+  margin: 0 auto 2rem;
+}
+
+.dark .adoption-live {
+  --live-bg: #000000;
+  --live-fg: #fafafa;
+  --live-fg-secondary: rgba(250, 250, 250, 0.72);
+  --live-fg-muted: rgba(250, 250, 250, 0.62);
+  --live-accent: #00d4ff;
+  --live-accent-text: #00d4ff;
+  --live-accent-soft: rgba(0, 212, 255, 0.14);
+  --live-glass: rgba(255, 255, 255, 0.045);
+  --live-glass-border: rgba(255, 255, 255, 0.11);
+  --live-glass-border-strong: rgba(255, 255, 255, 0.2);
+  --live-glass-highlight: rgba(255, 255, 255, 0.14);
+  --live-control: rgba(255, 255, 255, 0.07);
+  --live-control-active: rgba(255, 255, 255, 0.17);
+  --live-tooltip: rgba(20, 20, 23, 0.95);
+  --live-shadow-tooltip: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.adoption-live[hidden],
+.adoption-live [hidden] {
+  display: none;
+}
+
+/* One cell per card. It stands where the widget's frame used to: it sets the size, and the card's
+   sizes are relative to its width. */
+.live-cell {
+  container-type: inline-size;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  background: var(--live-bg);
+  color: var(--live-fg);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.live-cell-blocks {
+  height: 380px;
+}
+
+.live-cell:has(.live-help[open]) {
+  position: relative;
+  z-index: 1;
+}
+
+.live-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(20px, 3.6cqi, 26px);
+  border: 1px solid var(--live-glass-border);
+  border-radius: 24px;
+  background: var(--live-glass);
+  box-shadow:
+    inset 0 0 0 1px var(--live-glass-border),
+    inset 0 1px 0 var(--live-glass-highlight);
+  animation: live-card-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.live-hero {
+  gap: 16px;
+  padding: clamp(20px, 3.8cqi, 28px);
+}
+
+.live-board {
+  gap: 12px;
+  animation-delay: 0.12s;
+}
+
+@keyframes live-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Block count */
+.live-hero-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.live-metric-heading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.live-label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--live-fg-secondary);
+}
+
+.live-number {
+  color: var(--live-fg);
+  font-size: clamp(48px, 7.5cqi, 72px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The small "i" next to the heading: says which block the count starts from. */
+.live-help {
+  position: relative;
+  flex: none;
+}
+
+.live-help summary {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  list-style: none;
+  color: var(--live-fg-secondary);
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+.live-help summary:hover {
+  color: var(--live-fg);
+}
+
+.live-help summary::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+.live-help summary::-webkit-details-marker {
+  display: none;
+}
+
+.live-help summary span {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.live-help[open] summary {
+  color: var(--live-accent-text);
+}
+
+.live-help-panel {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  width: max-content;
+  padding: 8px 12px;
+  border: 1px solid var(--live-glass-border);
+  border-radius: 14px;
+  background: var(--live-tooltip);
+  box-shadow: var(--live-shadow-tooltip);
+  font-size: 13px;
+  color: var(--live-fg);
+}
+
+/* Growth chart: scale on the left, dates underneath. Always left to right, like time. It takes
+   whatever height the card has left. */
+.live-chart-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  margin-top: 4px;
+}
+
+.live-chart {
+  position: relative;
+  min-height: 96px;
+  margin-right: 8px;
+  touch-action: pan-y;
+}
+
+.live-chart-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.live-chart-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
+
+.live-chart-area {
+  fill: var(--live-accent);
+  opacity: 0.16;
+}
+
+.live-chart-line {
+  fill: none;
+  stroke: var(--live-accent);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.live-chart-guides {
+  fill: none;
+  stroke: var(--live-glass-border);
+  stroke-width: 1px;
+  stroke-dasharray: 2 4;
+}
+
+.live-chart-dot {
+  position: absolute;
+  left: 100%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 999px;
+  background: var(--live-accent);
+  box-shadow: 0 0 0 3px var(--live-accent-soft);
+  pointer-events: none;
+}
+
+.live-chart-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed var(--live-glass-border-strong);
+  pointer-events: none;
+}
+
+.live-chart-readout {
+  position: absolute;
+  top: -8px;
+  padding: 4px 10px;
+  border: 1px solid var(--live-glass-border);
+  border-radius: 999px;
+  background: var(--live-tooltip);
+  box-shadow: var(--live-shadow-tooltip);
+  font-family: var(--live-mono);
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--live-fg);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.live-chart-scale,
+.live-chart-ticks {
+  font-family: var(--live-mono);
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--live-fg-muted);
+}
+
+.live-chart-scale {
+  display: grid;
+  grid-template-rows: 1fr;
+  justify-items: end;
+}
+
+.live-chart-scale span {
+  grid-area: 1 / 1;
+  position: relative;
+  align-self: start;
+  transform: translateY(-50%);
+}
+
+.live-chart-ticks {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+/* Leaderboard */
+.live-board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+
+.live-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--live-fg);
+}
+
+.live-unit {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--live-control);
+}
+
+.live-unit button {
+  min-width: 48px;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--live-fg-secondary);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.live-unit button:hover {
+  color: var(--live-fg);
+}
+
+.live-unit button[aria-pressed='true'] {
+  background: var(--live-control-active);
+  color: var(--live-fg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.live-unit button:focus-visible,
+.live-help summary:focus-visible,
+.live-link:focus-visible {
+  outline: 2px solid var(--live-accent);
+  outline-offset: 2px;
+}
+
+/* More pools than the card has room for: the list scrolls instead of being cut off. */
+.live-board-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.live-board-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 7px 0;
+  border-top: 1px solid var(--live-glass-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.live-board-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.live-board-row:last-child {
+  padding-bottom: 0;
+}
+
+.live-board-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.live-board-row.is-lead .live-board-name {
+  font-weight: 600;
+}
+
+.live-board-count {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--live-control);
+  color: var(--live-fg-secondary);
+  font-family: var(--live-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.live-board-row.is-lead .live-board-count {
+  background: var(--live-accent-soft);
+  color: var(--live-accent-text);
+}
+
+.live-board-revenue {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 82px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.live-board-unit {
+  font-family: var(--live-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--live-fg-muted);
+}
+
+/* Link to the full dashboard */
+.live-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 0;
+}
+
+.live-link {
+  color: var(--live-fg-muted);
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 120ms ease;
+}
+
+.live-link:hover {
+  color: var(--live-accent-text);
+}
+
+@media (min-width: 768px) {
+  .adoption-live {
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Side by side only where the leaderboard keeps the 330px it needs to show block counts. */
+@media (min-width: 1024px) {
+  .adoption-live {
+    grid-template-columns: minmax(0, 2fr) minmax(330px, 1fr);
+  }
+
+  .live-cell-board {
+    height: 380px;
+  }
+}
+
+/* A very narrow card (a phone column): keep only what fits. */
+@container (width < 330px) {
+  .live-chart-ticks span:nth-child(2),
+  .live-chart-ticks span:nth-child(3) {
+    display: none;
+  }
+
+  .live-board-count {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-card {
+    animation: none;
+  }
+
+  .live-unit button,
+  .live-help summary,
+  .live-link {
+    transition: none;
+  }
+}

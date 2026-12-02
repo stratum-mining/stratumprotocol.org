@@ -202,7 +202,12 @@ adoption.title.part1 = SV2
 adoption.title.part2 = التبنّي
 adoption.subtitle = جرى اختباره ونشره من قبل قادة الصناعة عبر العتاد والبرامج الثابتة وبنية مجمّعات التعدين.
 adoption.live.blocks = الكتل المعدَّنة باستخدام Stratum V2
+adoption.live.blocks.title = كتل Stratum V2
+adoption.live.start = كتلة بدء التتبع
+adoption.live.since = منذ الكتلة {n}
 adoption.live.leaderboard = ترتيب مجمّعات التعدين حسب كتل Stratum V2
+adoption.live.leaderboard.title = لوحة الصدارة
+adoption.live.count = zero:{n} كتلة|one:كتلة واحدة|two:كتلتان|few:{n} كتل|many:{n} كتلة|other:{n} كتلة
 
 # Adoption Categories
 adoption.category.hardware = العتاد والبرامج الثابتة
