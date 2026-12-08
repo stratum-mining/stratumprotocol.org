@@ -237,6 +237,7 @@ adopter.arkpool.desc = Соло-пул в продакшене с выплата
 adopter.marafoundation.desc = Промышленный соло-майнер в продакшене
 adopter.bassin.desc = Приложение для собственного соло-пула на Umbrel с поддержкой SV2
 adopter.braiinshashrate.desc = Маркетплейс хешрейта с поддержкой SV2-совместимых пулов
+adopter.datumgateway.desc = Техническое превью поддержки Stratum V2
 adopter.hashlabs.desc = Площадка для прямого сравнения V1 и V2
 adopter.starkware.desc = Разработан прототип на базе Stratum V2 с доказательствами с нулевым разглашением
 adopter.pluto.desc = ПО для управления майнингом с поддержкой SV2 (в разработке)
@@ -266,6 +267,7 @@ supporters.logo.dmnd = Перейти на сайт DMND
 supporters.logo.foundry = Перейти на сайт Foundry
 supporters.logo.mara = Перейти на сайт MARA Foundation
 supporters.logo.mempool = Перейти на сайт mempool.space
+supporters.logo.ocean = Перейти на сайт OCEAN
 supporters.logo.spiderpool = Перейти на сайт Spiderpool
 supporters.logo.spiral = Перейти на сайт Spiral
 

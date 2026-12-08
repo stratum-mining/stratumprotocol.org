@@ -237,6 +237,7 @@ adopter.arkpool.desc = مجمّع منفرد يعمل في الإنتاج مع �
 adopter.marafoundation.desc = معدّن منفرد صناعي يعمل في الإنتاج
 adopter.bassin.desc = تطبيق مجمّع منفرد مستضاف ذاتيًا على Umbrel مع دعم SV2
 adopter.braiinshashrate.desc = سوق لقوة التجزئة يدعم مجمّعات متوافقة مع SV2
+adopter.datumgateway.desc = معاينة تقنية لدعم Stratum V2
 adopter.hashlabs.desc = موقع اختبار مباشر بين V1 وV2
 adopter.starkware.desc = تم تطوير نموذج إثبات معرفة صفرية مبني على Stratum V2
 adopter.pluto.desc = العمل جارٍ على برنامج إدارة تعدين يحقق التوافق مع SV2
@@ -266,6 +267,7 @@ supporters.logo.dmnd = اذهب إلى موقع DMND
 supporters.logo.foundry = اذهب إلى موقع Foundry
 supporters.logo.mara = اذهب إلى موقع MARA Foundation
 supporters.logo.mempool = اذهب إلى موقع mempool.space
+supporters.logo.ocean = اذهب إلى موقع OCEAN
 supporters.logo.spiderpool = اذهب إلى موقع Spiderpool
 supporters.logo.spiral = اذهب إلى موقع Spiral
 
