@@ -2229,7 +2229,7 @@ body.mobile-menu-open .navbar-container {
 
 /* Interoperability logos display in full color */
 .interoperability-visual .supporter-logo {
-  filter: grayscale(0);
+  --logo-grayscale: 0;
   opacity: 1;
 }
 
@@ -3968,7 +3968,10 @@ html:not(.dark) .start-mining-preview img.start-mining-img-light {
   padding: 1rem;
   border-radius: 0.75rem;
   transition: all 0.3s;
-  filter: grayscale(1);
+  /* Grayscale is applied on the <img> (see below), never on this link:
+     Safari drops a filter that is nested inside another filtered element,
+     which left the inverted logos white-on-white in light mode. */
+  --logo-grayscale: 1;
   opacity: 0.7;
   text-decoration: none;
   cursor: pointer;
@@ -3991,7 +3994,7 @@ html:not(.dark) .start-mining-preview img.start-mining-img-light {
 }
 
 .supporter-logo:hover {
-  filter: grayscale(0);
+  --logo-grayscale: 0;
   opacity: 1;
   background: hsl(var(--muted) / 0.5);
 }
@@ -4006,6 +4009,7 @@ html:not(.dark) .start-mining-preview img.start-mining-img-light {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  filter: grayscale(var(--logo-grayscale));
   transition: filter 0.3s, opacity 0.3s;
 }
 
@@ -4036,80 +4040,80 @@ html:not(.dark) .start-mining-preview img.start-mining-img-light {
 
 /* Invert logos for light mode */
 :root:not(.dark) .supporter-logo img {
-  filter: invert(1) hue-rotate(180deg);
+  filter: invert(1) hue-rotate(180deg) grayscale(var(--logo-grayscale));
 }
 
 /* Colored logos — skip the invert */
 :root:not(.dark) .supporter-logo img[src*="spiderpool"] {
-  filter: none;
+  filter: grayscale(var(--logo-grayscale));
 }
 
 /* F2Pool: manual dark/light swap, bypass global invert filter */
 .f2pool-for-dark  { display: block; }
 .f2pool-for-light { display: none;  }
-:root:not(.dark) .supporter-logo .f2pool-for-dark  { display: none;  filter: none; }
-:root:not(.dark) .supporter-logo .f2pool-for-light { display: block; filter: none; }
+:root:not(.dark) .supporter-logo .f2pool-for-dark  { display: none;  filter: grayscale(var(--logo-grayscale)); }
+:root:not(.dark) .supporter-logo .f2pool-for-light { display: block; filter: grayscale(var(--logo-grayscale)); }
 .dark .supporter-logo .f2pool-for-light             { display: none; }
-.dark .supporter-logo .f2pool-for-dark              { filter: none; }
+.dark .supporter-logo .f2pool-for-dark              { filter: grayscale(var(--logo-grayscale)); }
 
 /* Foundry: manual dark/light swap, bypass global invert filter */
 .foundry-for-dark  { display: block; }
 .foundry-for-light { display: none;  }
-:root:not(.dark) .supporter-logo .foundry-for-dark  { display: none;  filter: none; }
-:root:not(.dark) .supporter-logo .foundry-for-light { display: block; filter: none; }
+:root:not(.dark) .supporter-logo .foundry-for-dark  { display: none;  filter: grayscale(var(--logo-grayscale)); }
+:root:not(.dark) .supporter-logo .foundry-for-light { display: block; filter: grayscale(var(--logo-grayscale)); }
 .dark .supporter-logo .foundry-for-light            { display: none; }
-.dark .supporter-logo .foundry-for-dark             { filter: none; }
+.dark .supporter-logo .foundry-for-dark             { filter: grayscale(var(--logo-grayscale)); }
 
 /* Block: manual dark/light swap, bypass global invert filter */
 .block-for-dark  { display: block; }
 .block-for-light { display: none;  }
-:root:not(.dark) .supporter-logo .block-for-dark  { display: none;  filter: none; }
-:root:not(.dark) .supporter-logo .block-for-light { display: block; filter: none; }
+:root:not(.dark) .supporter-logo .block-for-dark  { display: none;  filter: grayscale(var(--logo-grayscale)); }
+:root:not(.dark) .supporter-logo .block-for-light { display: block; filter: grayscale(var(--logo-grayscale)); }
 .dark .supporter-logo .block-for-light             { display: none; }
-.dark .supporter-logo .block-for-dark              { filter: none; }
+.dark .supporter-logo .block-for-dark              { filter: grayscale(var(--logo-grayscale)); }
 
 /* Antpool: manual dark/light swap, bypass global invert filter */
 .antpool-for-dark  { display: block; }
 .antpool-for-light { display: none;  }
-:root:not(.dark) .supporter-logo .antpool-for-dark  { display: none;  filter: none; }
-:root:not(.dark) .supporter-logo .antpool-for-light { display: block; filter: none; }
+:root:not(.dark) .supporter-logo .antpool-for-dark  { display: none;  filter: grayscale(var(--logo-grayscale)); }
+:root:not(.dark) .supporter-logo .antpool-for-light { display: block; filter: grayscale(var(--logo-grayscale)); }
 .dark .supporter-logo .antpool-for-light             { display: none; }
-.dark .supporter-logo .antpool-for-dark              { filter: none; }
+.dark .supporter-logo .antpool-for-dark              { filter: grayscale(var(--logo-grayscale)); }
 
 /* MARA Foundation: manual dark/light swap, bypass global invert filter */
 .marafoundation-for-dark  { display: block; }
 .marafoundation-for-light { display: none;  }
-:root:not(.dark) .supporter-logo .marafoundation-for-dark  { display: none;  filter: none; }
-:root:not(.dark) .supporter-logo .marafoundation-for-light { display: block; filter: none; }
+:root:not(.dark) .supporter-logo .marafoundation-for-dark  { display: none;  filter: grayscale(var(--logo-grayscale)); }
+:root:not(.dark) .supporter-logo .marafoundation-for-light { display: block; filter: grayscale(var(--logo-grayscale)); }
 .dark .supporter-logo .marafoundation-for-light             { display: none; }
-.dark .supporter-logo .marafoundation-for-dark              { filter: none; }
+.dark .supporter-logo .marafoundation-for-dark              { filter: grayscale(var(--logo-grayscale)); }
 
 /* mempool.space: manual dark/light swap, bypass global invert filter */
 .mempoolspace-for-dark  { display: block; }
 .mempoolspace-for-light { display: none;  }
-:root:not(.dark) .supporter-logo .mempoolspace-for-dark  { display: none;  filter: none; }
-:root:not(.dark) .supporter-logo .mempoolspace-for-light { display: block; filter: none; }
+:root:not(.dark) .supporter-logo .mempoolspace-for-dark  { display: none;  filter: grayscale(var(--logo-grayscale)); }
+:root:not(.dark) .supporter-logo .mempoolspace-for-light { display: block; filter: grayscale(var(--logo-grayscale)); }
 .dark .supporter-logo .mempoolspace-for-light            { display: none; }
-.dark .supporter-logo .mempoolspace-for-dark             { filter: none; }
+.dark .supporter-logo .mempoolspace-for-dark             { filter: grayscale(var(--logo-grayscale)); }
 
 /* Spiral: manual dark/light swap, bypass global invert filter */
 .spiral-for-dark  { display: block; }
 .spiral-for-light { display: none;  }
-:root:not(.dark) .supporter-logo .spiral-for-dark  { display: none;  filter: none; }
-:root:not(.dark) .supporter-logo .spiral-for-light { display: block; filter: none; }
+:root:not(.dark) .supporter-logo .spiral-for-dark  { display: none;  filter: grayscale(var(--logo-grayscale)); }
+:root:not(.dark) .supporter-logo .spiral-for-light { display: block; filter: grayscale(var(--logo-grayscale)); }
 .dark .supporter-logo .spiral-for-light            { display: none; }
-.dark .supporter-logo .spiral-for-dark             { filter: none; }
+.dark .supporter-logo .spiral-for-dark             { filter: grayscale(var(--logo-grayscale)); }
 
 /* Spiderpool: manual dark/light swap, bypass global invert filter */
 .spiderpool-for-dark  { display: block; }
 .spiderpool-for-light { display: none;  }
-:root:not(.dark) .supporter-logo .spiderpool-for-dark  { display: none;  filter: none; }
-:root:not(.dark) .supporter-logo .spiderpool-for-light { display: block; filter: none; }
+:root:not(.dark) .supporter-logo .spiderpool-for-dark  { display: none;  filter: grayscale(var(--logo-grayscale)); }
+:root:not(.dark) .supporter-logo .spiderpool-for-light { display: block; filter: grayscale(var(--logo-grayscale)); }
 .dark .supporter-logo .spiderpool-for-light            { display: none; }
-.dark .supporter-logo .spiderpool-for-dark             { filter: none; }
+.dark .supporter-logo .spiderpool-for-dark             { filter: grayscale(var(--logo-grayscale)); }
 
 .dark .supporter-logo img {
-  filter: none;
+  filter: grayscale(var(--logo-grayscale));
 }
 
 .supporter-logo .text-logo {
