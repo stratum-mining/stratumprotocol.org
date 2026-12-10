@@ -4096,6 +4096,14 @@ html:not(.dark) .start-mining-preview img.start-mining-img-light {
 .dark .supporter-logo .mempoolspace-for-light            { display: none; }
 .dark .supporter-logo .mempoolspace-for-dark             { filter: grayscale(var(--logo-grayscale)); }
 
+/* OCEAN: manual dark/light swap, bypass global invert filter */
+.ocean-for-dark  { display: block; }
+.ocean-for-light { display: none;  }
+:root:not(.dark) .supporter-logo .ocean-for-dark  { display: none;  filter: grayscale(var(--logo-grayscale)); }
+:root:not(.dark) .supporter-logo .ocean-for-light { display: block; filter: grayscale(var(--logo-grayscale)); }
+.dark .supporter-logo .ocean-for-light            { display: none; }
+.dark .supporter-logo .ocean-for-dark             { filter: grayscale(var(--logo-grayscale)); }
+
 /* Spiral: manual dark/light swap, bypass global invert filter */
 .spiral-for-dark  { display: block; }
 .spiral-for-light { display: none;  }
@@ -4357,6 +4365,7 @@ a.adopter-item {
 /* Full-color adoption logos: cancel global invert in both modes */
 .adopter-logo .bassin-logo,
 .adopter-logo .braiins-hashrate-logo,
+.adopter-logo .datum-logo,
 .adopter-logo .nexuspool-logo,
 .adopter-logo .pogolo-logo,
 .adopter-logo .public-pool-logo,

@@ -237,6 +237,7 @@ adopter.arkpool.desc = Pool solo en producción con pagos vía Ark
 adopter.marafoundation.desc = Minero solo industrial en producción
 adopter.bassin.desc = App de pool solo autoalojada para Umbrel con soporte de SV2
 adopter.braiinshashrate.desc = Mercado de hashrate compatible con pools SV2
+adopter.datumgateway.desc = Vista previa técnica del soporte de Stratum V2
 adopter.hashlabs.desc = Sitio de la prueba cara a cara entre V1 y V2
 adopter.starkware.desc = Desarrolló un prototipo de prueba de conocimiento cero basado en Stratum V2
 adopter.pluto.desc = Trabajando en software de gestión minera con compatibilidad SV2
@@ -266,6 +267,7 @@ supporters.logo.dmnd = Visitar el sitio web de DMND
 supporters.logo.foundry = Visitar el sitio web de Foundry
 supporters.logo.mara = Visitar el sitio web de MARA Foundation
 supporters.logo.mempool = Visitar el sitio web de mempool.space
+supporters.logo.ocean = Visitar el sitio web de OCEAN
 supporters.logo.spiderpool = Visitar el sitio web de Spiderpool
 supporters.logo.spiral = Visitar el sitio web de Spiral
 

@@ -237,6 +237,7 @@ adopter.arkpool.desc = 生产环境单人矿池，支持 Ark 支付
 adopter.marafoundation.desc = 生产环境工业级单人矿工
 adopter.bassin.desc = 适用于 Umbrel 的自托管单人矿池应用，支持 SV2
 adopter.braiinshashrate.desc = 支持 SV2 兼容矿池的算力市场
+adopter.datumgateway.desc = Stratum V2 支持的技术预览版
 adopter.hashlabs.desc = V1 与 V2 正面对比测试站点
 adopter.starkware.desc = 基于 Stratum V2 的零知识证明原型
 adopter.pluto.desc = 正在开发支持 SV2 的挖矿管理软件
@@ -266,6 +267,7 @@ supporters.logo.dmnd = 访问 DMND 官网
 supporters.logo.foundry = 访问 Foundry 官网
 supporters.logo.mara = 访问 MARA Foundation 官网
 supporters.logo.mempool = 访问 mempool.space 官网
+supporters.logo.ocean = 访问 OCEAN 官网
 supporters.logo.spiderpool = 访问 Spiderpool 官网
 supporters.logo.spiral = 访问 Spiral 官网
 
