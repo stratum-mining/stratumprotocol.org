@@ -183,6 +183,9 @@ modularity.link.rust = Посмотреть библиотеки Rust на GitHu
 modularity.link.referenceImplementation = Посмотреть эталонную реализацию на GitHub
 modularity.link.referenceApplications = Посмотреть эталонные приложения на GitHub
 modularity.link.languageBindings = Посмотреть языковые привязки на GitHub
+modularity.link.bindingC = Посмотреть языковые привязки C на GitHub
+modularity.link.bindingCpp = Посмотреть языковые привязки C++ на GitHub
+modularity.link.bindingPython = Посмотреть языковые привязки Python на GitHub
 modularity.link.docker = Посмотреть Docker-образы на Docker Hub
 modularity.link.spec = Открыть спецификацию
 
@@ -192,6 +195,9 @@ module.rust.libraries = Библиотеки Rust
 module.reference.implementation = Эталонная реализация
 module.reference.applications = Эталонные приложения
 module.language.bindings = Языковые привязки
+module.c.bindings = Привязки C
+module.cpp.bindings = Привязки C++
+module.python.bindings = Привязки Python
 module.docker.support = Поддержка Docker
 module.clear.specification = Чёткая спецификация
 

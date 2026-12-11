@@ -1,12 +1,25 @@
-import { marked } from 'marked';
 import { escapeHtml, createSlugger, renderHeadingWithAnchor, sanitizeSpecHtml } from './markdown.js';
 import { highlightCodeBlocks } from './highlighting.js';
-import { SAFE_LINK_PROTOCOLS, hasUnsafePathSegments, isLikelyHtmlResponse } from './url-safety.js';
+import {
+  SAFE_LINK_PROTOCOLS,
+  hasUnsafePathSegments,
+  isLikelyHtmlResponse,
+  sanitizeMarkdownImageSrc
+} from './url-safety.js';
 
-marked.setOptions({
-  gfm: true,
-  breaks: false
-});
+let markedPromise = null;
+let searchTextParser = null;
+
+async function loadMarked() {
+  if (!markedPromise) {
+    markedPromise = import('marked').then(({ marked }) => {
+      marked.setOptions({ gfm: true, breaks: false });
+      searchTextParser = new marked.Parser({});
+      return marked;
+    });
+  }
+  return markedPromise;
+}
 
 // Spec pages registry - maps URL slugs to actual filenames in submodule
 const SPEC_PAGES = [
@@ -47,10 +60,8 @@ function getSpecRepoUrl() {
   return url.replace(/\/+$/, '');
 }
 
-const searchTextParser = new marked.Parser({});
-
 function inlineTokensToText(tokens) {
-  if (!tokens || tokens.length === 0) return '';
+  if (!tokens || tokens.length === 0 || !searchTextParser) return '';
   return searchTextParser.parseInline(tokens, searchTextParser.textRenderer);
 }
 
@@ -122,32 +133,16 @@ function splitPathHash(href) {
 }
 
 function rewriteImageHref(href) {
-  if (!href || typeof href !== 'string') return null;
-  const value = href.trim();
-  if (!value) return null;
-
-  const schemeMatch = value.match(/^([a-zA-Z][a-zA-Z+.-]*):/);
-  if (schemeMatch) {
-    const protocol = schemeMatch[1].toLowerCase() + ':';
-    if (protocol === 'http:' || protocol === 'https:') return value;
-    if (protocol === 'data:' && /^data:image\//i.test(value)) return value;
-    return null;
-  }
-
-  if (value.startsWith('/')) {
-    if (value.startsWith('//') || hasUnsafePathSegments(value)) return null;
-    return value;
-  }
-
-  const clean = value.replace(/^\.\//, '');
-  if (hasUnsafePathSegments(clean)) return null;
-  return joinSpecPath(clean);
+  const safe = sanitizeMarkdownImageSrc(href);
+  if (!safe) return null;
+  if (safe.startsWith('/') || /^[a-zA-Z][a-zA-Z+.-]*:/.test(safe)) return safe;
+  return joinSpecPath(safe);
 }
 
 function rewriteLinkHref(href, specRepoUrl) {
   if (!href || typeof href !== 'string') return null;
   const value = href.trim();
-  if (!value) return null;
+  if (!value || /[\u0000-\u001f\u007f]/.test(value)) return null;
 
   // Same-page anchor or absolute site link
   if (value.startsWith('#')) return { href: value, external: false };
@@ -182,7 +177,7 @@ function rewriteLinkHref(href, specRepoUrl) {
   return { href: `${specRepoUrl}/blob/main/${cleanPath}${hash}`, external: true };
 }
 
-function createSpecRenderer(specRepoUrl) {
+function createSpecRenderer(marked, specRepoUrl) {
   const slugger = createSlugger();
   const renderer = new marked.Renderer();
 
@@ -224,7 +219,7 @@ function createSpecRenderer(specRepoUrl) {
 }
 
 // Extract ToC (H2–H4 headings) from markdown using Marked's lexer so we skip code fences, etc.
-function extractToc(markdown) {
+function extractToc(marked, markdown) {
   const toc = [];
   const tokens = marked.lexer(markdown);
   const slugger = createSlugger();
@@ -238,6 +233,19 @@ function extractToc(markdown) {
   }
 
   return toc;
+}
+
+function extractPrerenderedToc() {
+  const links = document.querySelectorAll('#spec-nav a.spec-toc-link[href^="#"]');
+  return Array.from(links).map((link) => {
+    const id = link.getAttribute('href')?.slice(1) || '';
+    const levelMatch = link.className.match(/\bspec-toc-level-([234])\b/);
+    return {
+      level: levelMatch ? Number(levelMatch[1]) : 2,
+      text: (link.textContent || '').trim(),
+      id
+    };
+  }).filter((item) => item.id && item.text);
 }
 
 function scrollToId(targetId, { behavior = 'smooth' } = {}) {
@@ -462,7 +470,7 @@ function normalizeQuery(value) {
   return value.trim().toLowerCase();
 }
 
-function buildPageSearchIndex(markdown) {
+function buildPageSearchIndex(marked, markdown) {
   const tokens = marked.lexer(markdown);
   const slugger = createSlugger();
 
@@ -528,10 +536,11 @@ async function ensureSearchIndex() {
   if (searchIndexPromise) return searchIndexPromise;
 
   searchIndexPromise = (async () => {
+    const marked = await loadMarked();
     const results = await Promise.allSettled(
       SPEC_PAGES.map(async (page) => {
         const markdown = await loadMarkdown(page);
-        const { toc, sections, searchText } = buildPageSearchIndex(markdown);
+        const { toc, sections, searchText } = buildPageSearchIndex(marked, markdown);
         return {
           ...page,
           titleLower: toSearchText(page.title),
@@ -637,7 +646,7 @@ function updatePageActions(page, specRepoUrl) {
     const url = new URL(`${specRepoUrl}/discussions/new`);
     url.searchParams.set('category', 'q-a');
     url.searchParams.set('title', `Question: ${page.title}${hash ? ` (${hash.slice(1)})` : ''}`);
-    url.searchParams.set('body', `Question about the specification:\\n\\n${githubBlobUrl}\\n\\n---\\n\\n`);
+    url.searchParams.set('body', `Question about the specification:\n\n${githubBlobUrl}\n\n---\n\n`);
     askLink.setAttribute('href', url.toString());
   }
 }
@@ -681,28 +690,33 @@ async function initSpecPage() {
   }
 
   const specRepoUrl = getSpecRepoUrl();
-  renderPagination(slug);
+  const contentElement = document.getElementById('spec-content');
+  const isPrerendered = contentElement?.dataset.prerendered === 'true';
 
   try {
-    const markdown = await loadMarkdown(page);
-
-    // Extract ToC and parse markdown to HTML with stable heading IDs + link/image rewriting
-    const toc = extractToc(markdown);
-    const renderer = createSpecRenderer(specRepoUrl);
-
-    const html = marked.parse(markdown, { renderer });
+    let toc;
     let mobileSectionNavigator = null;
     const syncAfterNavigation = () => {
       updatePageActions(page, specRepoUrl);
       mobileSectionNavigator?.refreshFromLocation();
     };
 
-    // Update page
-    document.title = `${page.title} - Specification - Stratum V2`;
-    const contentElement = document.getElementById('spec-content');
-    if (contentElement) {
-      contentElement.innerHTML = html;
+    if (isPrerendered) {
+      toc = extractPrerenderedToc();
+      const nav = document.getElementById('spec-nav');
+      if (nav) wireTocScrollLinks(nav, syncAfterNavigation);
+    } else {
+      renderPagination(slug);
+      const [marked, markdown] = await Promise.all([loadMarked(), loadMarkdown(page)]);
+      toc = extractToc(marked, markdown);
+      const renderer = createSpecRenderer(marked, specRepoUrl);
+      const html = marked.parse(markdown, { renderer });
+      document.title = `${page.title} - Specification - Stratum V2`;
+      if (contentElement) contentElement.innerHTML = html;
+      renderToc(toc, slug, { onScrolled: syncAfterNavigation });
+    }
 
+    if (contentElement) {
       await highlightCodeBlocks(contentElement);
 
       // Smooth-scroll same-page hash links via event delegation
@@ -723,9 +737,6 @@ async function initSpecPage() {
         }
       });
     }
-
-    // Render ToC in sidebar
-    renderToc(toc, slug, { onScrolled: syncAfterNavigation });
 
     mobileSectionNavigator = initMobileSectionNavigator(toc, slug, syncAfterNavigation);
 

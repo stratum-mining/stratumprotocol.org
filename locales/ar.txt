@@ -183,6 +183,9 @@ modularity.link.rust = استعرض مكتبات Rust على GitHub
 modularity.link.referenceImplementation = استعرض التنفيذ المرجعي على GitHub
 modularity.link.referenceApplications = استعرض التطبيقات المرجعية على GitHub
 modularity.link.languageBindings = استعرض واجهات ربط اللغات على GitHub
+modularity.link.bindingC = استعرض واجهات ربط لغة C على GitHub
+modularity.link.bindingCpp = استعرض واجهات ربط لغة C++ على GitHub
+modularity.link.bindingPython = استعرض واجهات ربط لغة Python على GitHub
 modularity.link.docker = استعرض صور Docker على Docker Hub
 modularity.link.spec = افتح المواصفات
 
@@ -192,6 +195,9 @@ module.rust.libraries = مكتبات بلغة راست
 module.reference.implementation = التنفيذ المرجعي
 module.reference.applications = التطبيقات المرجعية
 module.language.bindings = واجهات ربط اللغات
+module.c.bindings = ربط C‎
+module.cpp.bindings = ربط C++‎
+module.python.bindings = ربط Python‎
 module.docker.support = دعم دوكَر
 module.clear.specification = مواصفات واضحة
 

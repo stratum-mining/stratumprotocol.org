@@ -366,9 +366,14 @@ function updateHtmlHeadMeta(html, { title, description } = {}) {
   }
 
   if (description) {
+    const safeDesc = escapeHtml(description);
     html = html.replace(
       /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
-      `<meta property="og:description" content="${escapeHtml(description)}" />`
+      `<meta property="og:description" content="${safeDesc}" />`
+    );
+    html = html.replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="description" content="${safeDesc}" />`
     );
   }
 
@@ -536,11 +541,12 @@ function processYouTubeEmbeds(html) {
   const youtubeRegex = /<a href="https?:\/\/(?:www\.)?youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)"[^>]*>.*?<\/a>/g;
   return String(html).replace(youtubeRegex, (match, videoId) => {
     return `
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 2rem 0;">
+<div class="video-embed">
   <iframe
     src="https://www.youtube-nocookie.com/embed/${escapeHtml(videoId)}"
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-    frameborder="0"
+    title="YouTube video player"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen
   ></iframe>
@@ -549,27 +555,10 @@ function processYouTubeEmbeds(html) {
 }
 
 function rewriteImageHref(href) {
-  if (!href || typeof href !== 'string') return null;
-  const value = href.trim();
-  if (!value) return null;
-
-  const schemeMatch = value.match(/^([a-zA-Z][a-zA-Z+.-]*):/);
-  if (schemeMatch) {
-    const protocol = schemeMatch[1].toLowerCase() + ':';
-    if (protocol !== 'http:' && protocol !== 'https:' && !(protocol === 'data:' && /^data:image\//i.test(value))) {
-      return null;
-    }
-    return value;
-  }
-
-  if (value.startsWith('/')) {
-    if (value.startsWith('//') || hasUnsafePathSegments(value)) return null;
-    return value;
-  }
-
-  const clean = value.replace(/^\.\//, '');
-  if (hasUnsafePathSegments(clean)) return null;
-  return `${SPEC_PUBLIC_BASE_PATH}/${clean}`;
+  const safe = sanitizeBlogMarkdownImageSrc(href);
+  if (!safe) return null;
+  if (safe.startsWith('/') || /^[a-zA-Z][a-zA-Z+.-]*:/.test(safe)) return safe;
+  return `${SPEC_PUBLIC_BASE_PATH}/${safe}`;
 }
 
 function rewriteSpecLinkHref(href, specRepoUrl, filenameToSlug) {
@@ -788,6 +777,7 @@ function generateSpecPages({ distDir, specTemplate, contentDir, specRepoUrl }) {
       pageHtml = replaceElementInnerHtmlById(pageHtml, 'spec-page-select', selectOptionsHtml);
     }
     pageHtml = replaceElementInnerHtmlById(pageHtml, 'spec-content', contentHtml);
+    pageHtml = pageHtml.replace('id="spec-content"', 'id="spec-content" data-prerendered="true"');
     pageHtml = replaceElementInnerHtmlById(pageHtml, 'spec-pagination', paginationHtml);
 
     const outDir = join(distDir, 'specification', page.slug);
@@ -800,13 +790,4 @@ function generateSpecPages({ distDir, specTemplate, contentDir, specRepoUrl }) {
       writeFileSync(join(indexDir, 'index.html'), pageHtml);
     }
   }
-}
-
-function injectSpecTitleFilterScript(html) {
-  const scriptTag = '<script src="/assets/js/spec-title-filter.js" defer></script>';
-
-  if (!html.includes('id="spec-page-select"') && (!html.includes('id="spec-search"') || !html.includes('id="spec-nav"'))) return html;
-  if (html.includes('/assets/js/spec-title-filter.js')) return html;
-
-  return html.replace(/<\/body>/i, `\n\n  ${scriptTag}\n  </body>`);
 }

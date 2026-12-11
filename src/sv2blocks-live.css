@@ -3,45 +3,37 @@
    sv2blocks.com widgets have: the colours and sizes below are taken from that site. */
 
 .adoption-live {
-  --live-bg: #fafafa;
-  --live-fg: #171717;
-  --live-fg-secondary: rgba(23, 23, 23, 0.76);
-  --live-fg-muted: rgba(23, 23, 23, 0.66);
-  --live-accent: #0891b2;
-  --live-accent-text: #0c6680;
-  --live-accent-soft: rgba(8, 145, 178, 0.12);
-  --live-glass: rgba(255, 255, 255, 0.72);
-  --live-glass-border: rgba(24, 24, 27, 0.09);
-  --live-glass-border-strong: rgba(24, 24, 27, 0.18);
-  --live-glass-highlight: #ffffff;
-  --live-control: rgba(24, 24, 27, 0.06);
-  --live-control-active: #ffffff;
-  --live-tooltip: rgba(255, 255, 255, 0.97);
-  --live-shadow-tooltip: 0 12px 32px rgba(24, 24, 27, 0.07);
-  --live-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --live-bg: hsl(var(--card));
+  --live-fg: hsl(var(--foreground));
+  --live-fg-secondary: hsl(var(--foreground) / 0.76);
+  --live-fg-muted: hsl(var(--muted-foreground));
+  --live-accent: hsl(var(--primary));
+  --live-accent-text: hsl(var(--primary));
+  --live-accent-soft: hsl(var(--primary) / 0.12);
+  --live-glass: hsl(var(--card));
+  --live-glass-border: hsl(var(--border));
+  --live-glass-border-strong: hsl(var(--foreground) / 0.2);
+  --live-control: hsl(var(--muted));
+  --live-control-active: hsl(var(--background));
+  --live-tooltip: hsl(var(--card) / 0.98);
+  --live-shadow-tooltip: 0 12px 32px rgba(24, 24, 27, 0.08);
+  --live-mono: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 1.5rem;
   max-width: 80rem;
-  margin: 0 auto 2rem;
+  margin: 0 auto 1.5rem;
 }
 
 .dark .adoption-live {
-  --live-bg: #000000;
-  --live-fg: #fafafa;
-  --live-fg-secondary: rgba(250, 250, 250, 0.72);
-  --live-fg-muted: rgba(250, 250, 250, 0.62);
-  --live-accent: #00d4ff;
-  --live-accent-text: #00d4ff;
-  --live-accent-soft: rgba(0, 212, 255, 0.14);
-  --live-glass: rgba(255, 255, 255, 0.045);
-  --live-glass-border: rgba(255, 255, 255, 0.11);
-  --live-glass-border-strong: rgba(255, 255, 255, 0.2);
-  --live-glass-highlight: rgba(255, 255, 255, 0.14);
-  --live-control: rgba(255, 255, 255, 0.07);
-  --live-control-active: rgba(255, 255, 255, 0.17);
-  --live-tooltip: rgba(20, 20, 23, 0.95);
-  --live-shadow-tooltip: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --live-fg-secondary: hsl(var(--foreground) / 0.74);
+  --live-accent-soft: hsl(var(--primary) / 0.14);
+  --live-glass-border-strong: hsl(var(--foreground) / 0.22);
+  --live-control: hsl(var(--muted));
+  --live-control-active: hsl(var(--accent));
+  --live-tooltip: rgba(18, 18, 21, 0.96);
+  --live-shadow-tooltip: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
 .adoption-live[hidden],
@@ -56,10 +48,10 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  border-radius: 24px;
+  border-radius: 1rem;
   background: var(--live-bg);
   color: var(--live-fg);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.4;
 }
 
@@ -79,14 +71,11 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: clamp(20px, 3.6cqi, 26px);
+  padding: clamp(1.375rem, 3.6cqi, 1.75rem);
   border: 1px solid var(--live-glass-border);
-  border-radius: 24px;
+  border-radius: 1rem;
   background: var(--live-glass);
-  box-shadow:
-    inset 0 0 0 1px var(--live-glass-border),
-    inset 0 1px 0 var(--live-glass-highlight);
-  animation: live-card-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: live-card-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .live-hero {

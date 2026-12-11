@@ -1,5 +1,8 @@
 export const SAFE_LINK_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:']);
 
+const CONTROL_CHARS_RE = /[\u0000-\u001f\u007f]/;
+const SAFE_DATA_IMAGE_RE = /^data:image\/(?:png|jpe?g|gif|webp|avif);base64,[a-z0-9+/=\s]+$/i;
+
 export function hasUnsafePathSegments(path) {
   return String(path || '').split('/').some(segment => segment === '.' || segment === '..');
 }
@@ -9,7 +12,9 @@ export function normalizeBlogPermalink(rawPermalink, slug) {
   if (!rawPermalink) return fallback;
 
   const trimmed = String(rawPermalink).trim();
-  if (!trimmed || !trimmed.startsWith('/') || trimmed.startsWith('//')) return fallback;
+  if (!trimmed || CONTROL_CHARS_RE.test(trimmed) || !trimmed.startsWith('/') || trimmed.startsWith('//')) {
+    return fallback;
+  }
 
   const [withoutHash] = trimmed.split('#');
   const [pathname] = withoutHash.split('?');
@@ -24,7 +29,7 @@ export function normalizeBlogPermalink(rawPermalink, slug) {
 export function sanitizeMarkdownLinkHref(href) {
   if (!href || typeof href !== 'string') return null;
   const value = href.trim();
-  if (!value) return null;
+  if (!value || CONTROL_CHARS_RE.test(value)) return null;
 
   if (value.startsWith('#')) return value;
   if (value.startsWith('/')) {
@@ -38,13 +43,14 @@ export function sanitizeMarkdownLinkHref(href) {
     return SAFE_LINK_PROTOCOLS.has(protocol) ? value : null;
   }
 
-  return hasUnsafePathSegments(value) ? null : value.replace(/^\.\//, '');
+  const clean = value.replace(/^\.\//, '');
+  return hasUnsafePathSegments(clean) ? null : clean;
 }
 
 export function sanitizeMarkdownImageSrc(href) {
   if (!href || typeof href !== 'string') return null;
   const value = href.trim();
-  if (!value) return null;
+  if (!value || CONTROL_CHARS_RE.test(value)) return null;
 
   if (value.startsWith('/')) {
     if (value.startsWith('//') || hasUnsafePathSegments(value)) return null;
@@ -55,11 +61,12 @@ export function sanitizeMarkdownImageSrc(href) {
   if (schemeMatch) {
     const protocol = `${schemeMatch[1].toLowerCase()}:`;
     if (protocol === 'http:' || protocol === 'https:') return value;
-    if (protocol === 'data:' && /^data:image\//i.test(value)) return value;
+    if (protocol === 'data:' && SAFE_DATA_IMAGE_RE.test(value)) return value;
     return null;
   }
 
-  return hasUnsafePathSegments(value) ? null : value.replace(/^\.\//, '');
+  const clean = value.replace(/^\.\//, '');
+  return hasUnsafePathSegments(clean) ? null : clean;
 }
 
 export function isExternalHttpHref(href) {

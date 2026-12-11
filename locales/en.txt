@@ -50,7 +50,7 @@ features.efficiency.body = SV1's JSON messages are bandwidth heavy, while SV2 us
 # Security Feature
 features.security.title = Security
 features.security.subtitle = Protecting profit
-features.security.body = Stratum V2 secures miner to pool traffic with encryption and authentication. This prevents man in the middle attack that hijacks hashrate by swapping pool credentials and redirects work. Encrypted transport also makes traffic far harder to inspect or tamper with by ISPs, or attackers carrying out large scale routing attacks. SV2 increases transparency and eliminates out of band payments by allowing miners themselves to construct block templates.
+features.security.body = Stratum V2 secures miner to pool traffic with encryption and authentication. This prevents man-in-the-middle attacks that hijack hashrate by swapping pool credentials and redirecting work. Encrypted transport also makes traffic far harder to inspect or tamper with by ISPs, or attackers carrying out large scale routing attacks. SV2 increases transparency and eliminates out of band payments by allowing miners themselves to construct block templates.
 
 # Profitability Feature
 features.profitability.title = Up to 7.4% profit increase
@@ -61,7 +61,7 @@ features.profitability.link = Read the case study →
 # Privacy Feature
 features.privacy.title = Privacy Improvements
 features.privacy.subtitle = Prevent ISP surveillance
-features.privacy.body = Stratum V2 encrypts mining traffic, preventing Internet Service Provider (ISP) and other network intermediaries from observing plaintext shares and messages. In Stratum V1, this data can be used to infer a miner's hashrate and roughly estimate earnings based on that hashrate.
+features.privacy.body = Stratum V2 encrypts mining traffic, preventing Internet Service Providers (ISPs) and other network intermediaries from observing plaintext shares and messages. In Stratum V1, this data can be used to infer a miner's hashrate and roughly estimate earnings based on that hashrate.
 
 # Autonomy Feature
 features.autonomy.title = Transaction Selection
@@ -71,7 +71,7 @@ features.autonomy.body = A few mining pools now dominate Bitcoin's block space, 
 # Flexibility Feature
 features.flexibility.title = Flexibility
 features.flexibility.subtitle = Modular architecture
-features.flexibility.body = A free, open-source, modular infrastructure with permissive license, empowering developers to build and innovate. A composable design lets you adopt only the components you need. Integrate gradually without disrupting existing infrastructure, and extend functionality as requirements evolve.
+features.flexibility.body = A free, open-source, modular infrastructure with a permissive license, empowering developers to build and innovate. A composable design lets you adopt only the components you need. Integrate gradually without disrupting existing infrastructure, and extend functionality as requirements evolve.
 
 # Compatibility Feature
 features.compatibility.title = Compatibility
@@ -81,7 +81,7 @@ features.compatibility.body = Translation proxies allow SV2 pools to accept conn
 # Interoperability Feature
 features.interoperability.title = Interoperable & Neutral
 features.interoperability.subtitle = Community-driven governance
-features.interoperability.body = Community-driven governance and clear specifications ensure interoperability, preventing vendor lock-ins and fragmentation. Specifications are maintained by an independent working group anyone can join to help accelerate an open-standard for mining.
+features.interoperability.body = Community-driven governance and clear specifications ensure interoperability, preventing vendor lock-ins and fragmentation. Specifications are maintained by an independent working group anyone can join to help accelerate an open standard for mining.
 features.interoperability.wg = Working Group Members
 features.interoperability.viewspec = View Specifications →
 
@@ -184,6 +184,9 @@ modularity.link.rust = Explore Rust libraries on GitHub
 modularity.link.referenceImplementation = Explore the reference implementation on GitHub
 modularity.link.referenceApplications = Explore reference applications on GitHub
 modularity.link.languageBindings = Explore language bindings on GitHub
+modularity.link.bindingC = Explore C language bindings on GitHub
+modularity.link.bindingCpp = Explore C++ language bindings on GitHub
+modularity.link.bindingPython = Explore Python language bindings on GitHub
 modularity.link.docker = Explore Docker images on Docker Hub
 modularity.link.spec = Open the specification
 
@@ -193,6 +196,9 @@ module.rust.libraries = Rust Libraries
 module.reference.implementation = Reference Implementation
 module.reference.applications = Reference Applications
 module.language.bindings = Language Bindings
+module.c.bindings = C Bindings
+module.cpp.bindings = C++ Bindings
+module.python.bindings = Python Bindings
 module.docker.support = Docker Support
 module.clear.specification = Clear Specification
 

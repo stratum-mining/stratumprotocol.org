@@ -183,6 +183,9 @@ modularity.link.rust = 在 GitHub 上查看 Rust 库
 modularity.link.referenceImplementation = 在 GitHub 上查看参考实现
 modularity.link.referenceApplications = 在 GitHub 上查看参考应用
 modularity.link.languageBindings = 在 GitHub 上查看语言绑定
+modularity.link.bindingC = 在 GitHub 上查看 C 语言绑定
+modularity.link.bindingCpp = 在 GitHub 上查看 C++ 语言绑定
+modularity.link.bindingPython = 在 GitHub 上查看 Python 语言绑定
 modularity.link.docker = 在 Docker Hub 上查看 Docker 镜像
 modularity.link.spec = 打开规范
 
@@ -192,6 +195,9 @@ module.rust.libraries = Rust 库
 module.reference.implementation = 参考实现
 module.reference.applications = 参考应用
 module.language.bindings = 语言绑定
+module.c.bindings = C 语言绑定
+module.cpp.bindings = C++ 语言绑定
+module.python.bindings = Python 绑定
 module.docker.support = Docker 支持
 module.clear.specification = 清晰规范
 

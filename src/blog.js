@@ -11,22 +11,9 @@ import {
 
 // Permalink mapping for custom URLs
 const PERMALINK_MAP = {
-  '/blog/case-study/hashlabs/': 'hashlabs'
+  '/blog/case-study/hashlabs/': 'hashlabs',
+  '/blog/case-study/hashlabs': 'hashlabs'
 };
-
-// Get slug from URL
-function getSlugFromURL() {
-  const path = window.location.pathname;
-
-  // Check if current path is a custom permalink
-  if (PERMALINK_MAP[path]) {
-    return PERMALINK_MAP[path];
-  }
-
-  // Extract slug from /blog/<slug>/ or /blog/<slug>
-  const match = path.match(/\/blog\/([^\/]+)/);
-  return match ? match[1] : null;
-}
 
 // Blog post registry
 // To add a new post: add the slug to this array and drop the .md file in content/blog/
@@ -40,6 +27,21 @@ const BLOG_POSTS = [
   'sri-1.0.0',
   'stratumv2-jn-announcement'
 ];
+const BLOG_POST_SET = new Set(BLOG_POSTS);
+
+// Get validated slug from URL
+function getSlugFromURL() {
+  const path = window.location.pathname;
+
+  if (Object.hasOwn(PERMALINK_MAP, path)) {
+    return PERMALINK_MAP[path];
+  }
+
+  // Extract slug from /blog/<slug>/ or /blog/<slug>
+  const match = path.match(/^\/blog\/([a-z0-9-]+)\/?$/i);
+  const slug = match ? match[1] : null;
+  return slug && BLOG_POST_SET.has(slug) ? slug : null;
+}
 
 async function fetchMarkdownText(path) {
   const response = await fetch(path);
@@ -55,36 +57,38 @@ async function fetchMarkdownText(path) {
   return markdown;
 }
 
-
-// Fetch all blog posts with better error reporting
+// Fetch all blog posts concurrently
 async function fetchAllPosts() {
   const posts = [];
   const errors = [];
 
-  for (const slug of BLOG_POSTS) {
-    try {
+  const results = await Promise.allSettled(
+    BLOG_POSTS.map(async (slug) => {
       const markdown = await fetchMarkdownText(`/content/blog/${slug}.md`);
       const { frontmatter } = parseFrontmatter(markdown);
-
-      if (frontmatter.title && frontmatter.date) {
-        posts.push({
-          slug,
-          title: frontmatter.title,
-          description: frontmatter.description || '',
-          date: frontmatter.date,
-          authors: Array.isArray(frontmatter.authors) ? frontmatter.authors : [frontmatter.authors].filter(Boolean),
-          tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
-          permalink: frontmatter.permalink
-        });
-      } else {
-        errors.push({ slug, error: 'Missing title or date in frontmatter' });
+      if (!frontmatter.title || !frontmatter.date) {
+        throw new Error('Missing title or date in frontmatter');
       }
-    } catch (err) {
-      errors.push({ slug, error: err.message });
-    }
-  }
+      return {
+        slug,
+        title: frontmatter.title,
+        description: frontmatter.description || '',
+        date: frontmatter.date,
+        authors: Array.isArray(frontmatter.authors) ? frontmatter.authors : [frontmatter.authors].filter(Boolean),
+        tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
+        permalink: frontmatter.permalink
+      };
+    })
+  );
 
-  // Log errors for debugging but don't fail completely
+  results.forEach((result, idx) => {
+    if (result.status === 'fulfilled') {
+      posts.push(result.value);
+    } else {
+      errors.push({ slug: BLOG_POSTS[idx], error: result.reason?.message || 'Load error' });
+    }
+  });
+
   if (errors.length > 0) {
     console.warn('Some blog posts failed to load:', errors);
   }
@@ -259,11 +263,12 @@ function processYouTubeEmbeds(html) {
 
   return html.replace(youtubeRegex, (match, videoId) => {
     return `
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 2rem 0;">
+      <div class="video-embed">
         <iframe
           src="https://www.youtube-nocookie.com/embed/${escapeHtml(videoId)}"
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-          frameborder="0"
+          title="YouTube video player"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
         ></iframe>

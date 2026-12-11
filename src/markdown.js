@@ -43,34 +43,38 @@ export function createSlugger() {
 export function sanitizeSpecHtml(raw) {
   if (!raw || typeof raw !== 'string') return '';
 
-  // Allow <sup> and </sup>
-  // Allow <a> with only id and href attributes (for reference anchors)
-  // Strip everything else
-  return raw.replace(/<\/?[^>]*>/g, (tag) => {
-    // Allow </sup>, </a>
+  // Strip executable/style blocks and comments completely (including inner text)
+  const cleaned = raw
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, '')
+    .replace(/<(script|style|iframe|object|embed|svg|math)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi, '');
+
+  // Allow only <sup>, </sup>, </a>, and <a id="..." href="...">; strip other tags and escape unclosed '<'
+  return cleaned.replace(/<\/?[^>]*>|<[^>]*/g, (tag) => {
+    if (!tag.endsWith('>')) return '';
     if (/^<\/(?:sup|a)>$/i.test(tag)) return tag;
-    // Allow <sup>
     if (/^<sup>$/i.test(tag)) return tag;
-    // Allow <a> with safe attributes (id, href) only
+
     const aMatch = tag.match(/^<a(\s[^>]*)>$/i);
     if (aMatch) {
       const attrs = aMatch[1];
       const parts = [];
-      // Extract id attribute
       const idMatch = attrs.match(/\bid\s*=\s*"([^"]+)"/i);
-      if (idMatch) parts.push(`id="${escapeHtml(idMatch[1])}"`);
-      // Extract href attribute - only allow safe protocols and anchors
+      if (idMatch && /^[\w.:-]+$/.test(idMatch[1])) {
+        parts.push(`id="${escapeHtml(idMatch[1])}"`);
+      }
       const hrefMatch = attrs.match(/\bhref\s*=\s*"([^"]+)"/i);
       if (hrefMatch) {
-        const href = hrefMatch[1];
-        if (href.startsWith('#') || href.startsWith('https://') || href.startsWith('http://')) {
-          parts.push(`href="${escapeHtml(href)}"`);
+        const href = hrefMatch[1].trim();
+        if (!/[\u0000-\u001f\u007f]/.test(href)) {
+          if (href.startsWith('#')) {
+            parts.push(`href="${escapeHtml(href)}"`);
+          } else if (href.startsWith('https://') || href.startsWith('http://')) {
+            parts.push(`href="${escapeHtml(href)}"`, 'target="_blank"', 'rel="noopener noreferrer"');
+          }
         }
       }
       if (parts.length > 0) return `<a ${parts.join(' ')}>`;
-      return '';
     }
-    // Strip all other tags
     return '';
   });
 }
