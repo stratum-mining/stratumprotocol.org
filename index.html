@@ -19,6 +19,7 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg" />
     <link rel="icon" type="image/png" href="/assets/images/favicon/favicon-96x96.png" sizes="96x96" />
@@ -27,7 +28,7 @@
     <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
@@ -177,17 +178,17 @@
             <div class="feature-text hidden" data-feature-content="1">
               <h3 data-i18n="features.security.title">Security</h3>
               <p class="feature-subtitle" data-i18n="features.security.subtitle">Protecting profit</p>
-              <p class="feature-body" data-i18n="features.security.body">Stratum V2 secures miner to pool traffic with encryption and authentication. This prevents man in the middle attack that hijacks hashrate by swapping pool credentials and redirects work. Encrypted transport also makes traffic far harder to inspect or tamper with by ISPs, or attackers carrying out large scale routing attacks. SV2 increases transparency and eliminates out of band payments by allowing miners themselves to construct block templates.</p>
+              <p class="feature-body" data-i18n="features.security.body">Stratum V2 secures miner to pool traffic with encryption and authentication. This prevents man-in-the-middle attacks that hijack hashrate by swapping pool credentials and redirecting work. Encrypted transport also makes traffic far harder to inspect or tamper with by ISPs, or attackers carrying out large scale routing attacks. SV2 increases transparency and eliminates out of band payments by allowing miners themselves to construct block templates.</p>
             </div>
             <div class="feature-text hidden" data-feature-content="2">
               <h3 data-i18n="features.profitability.title">Up to 7.4% profit increase</h3>
               <p class="feature-subtitle" data-i18n="features.profitability.subtitle">Proven in real-world deployments</p>
-              <p class="feature-body"><span data-i18n="features.profitability.body">Stratum V2's technical upgrades translate into measurable profitability gains. Faster template delivery and lower latency reduce wasted work and capture more transaction fees per block, and combined with improvements like end-to-end encryption and faster block propagation can increase profits by up to 7.4%.</span> <a href="https://stratumprotocol.org/blog/hashlabs" target="_blank" rel="noopener noreferrer" class="feature-link" data-i18n="features.profitability.link">Read the case study →</a></p>
+              <p class="feature-body"><span data-i18n="features.profitability.body">Stratum V2's technical upgrades translate into measurable profitability gains. Faster template delivery and lower latency reduce wasted work and capture more transaction fees per block, and combined with improvements like end-to-end encryption and faster block propagation can increase profits by up to 7.4%.</span> <a href="/blog/hashlabs/" class="feature-link" data-i18n="features.profitability.link">Read the case study →</a></p>
             </div>
             <div class="feature-text hidden" data-feature-content="3">
               <h3 data-i18n="features.privacy.title">Privacy Improvements</h3>
               <p class="feature-subtitle" data-i18n="features.privacy.subtitle">Prevent ISP surveillance</p>
-              <p class="feature-body" data-i18n="features.privacy.body">Stratum V2 encrypts mining traffic, preventing Internet Service Provider (ISP) and other network intermediaries from observing plaintext shares and messages. In Stratum V1, this data can be used to infer a miner's hashrate and roughly estimate earnings based on that hashrate.</p>
+              <p class="feature-body" data-i18n="features.privacy.body">Stratum V2 encrypts mining traffic, preventing Internet Service Providers (ISPs) and other network intermediaries from observing plaintext shares and messages. In Stratum V1, this data can be used to infer a miner's hashrate and roughly estimate earnings based on that hashrate.</p>
             </div>
             <div class="feature-text hidden" data-feature-content="4">
               <h3 data-i18n="features.autonomy.title">Transaction Selection</h3>
@@ -197,7 +198,7 @@
             <div class="feature-text hidden" data-feature-content="5">
               <h3 data-i18n="features.flexibility.title">Flexibility</h3>
               <p class="feature-subtitle" data-i18n="features.flexibility.subtitle">Modular architecture</p>
-              <p class="feature-body" data-i18n="features.flexibility.body">A free, open-source, modular infrastructure with permissive license, empowering developers to build and innovate. A composable design lets you adopt only the components you need. Integrate gradually without disrupting existing infrastructure, and extend functionality as requirements evolve.</p>
+              <p class="feature-body" data-i18n="features.flexibility.body">A free, open-source, modular infrastructure with a permissive license, empowering developers to build and innovate. A composable design lets you adopt only the components you need. Integrate gradually without disrupting existing infrastructure, and extend functionality as requirements evolve.</p>
             </div>
             <div class="feature-text hidden" data-feature-content="6">
               <h3 data-i18n="features.compatibility.title">Compatibility</h3>
@@ -207,7 +208,7 @@
             <div class="feature-text hidden" data-feature-content="7">
               <h3 data-i18n="features.interoperability.title">Interoperable & Neutral</h3>
               <p class="feature-subtitle" data-i18n="features.interoperability.subtitle">Community-driven governance</p>
-              <p class="feature-body" data-i18n="features.interoperability.body">Community-driven governance and clear specifications ensure interoperability, preventing vendor lock-ins and fragmentation. Specifications are maintained by an independent working group anyone can join to help accelerate an open-standard for mining.</p>
+              <p class="feature-body" data-i18n="features.interoperability.body">Community-driven governance and clear specifications ensure interoperability, preventing vendor lock-ins and fragmentation. Specifications are maintained by an independent working group anyone can join to help accelerate an open standard for mining.</p>
             </div>
           </div>
 
@@ -944,7 +945,7 @@
                       <img src="/assets/logos/spiral-lockup-black-gradient.svg" alt="Spiral" width="206" height="55" loading="lazy" decoding="async" class="spiral-for-light" />
                     </a>
                   </div>
-	                  <a href="https://stratumprotocol.org/specification/" target="_blank" rel="noopener noreferrer" class="interoperability-link" data-i18n="features.interoperability.viewspec">View Specifications →</a>
+	                  <a href="/specification/00-abstract/" class="interoperability-link" data-i18n="features.interoperability.viewspec">View Specifications →</a>
 	                </div>
               </div>
             </div>
@@ -1224,113 +1225,123 @@
       <div class="section-container">
         <div class="modularity-grid">
           <!-- Text Column -->
-	          <div class="modularity-text">
-	            <h2 id="modularity-title"><span data-i18n="modularity.title.part1">Building blocks for</span> <span class="cyan" data-i18n="modularity.title.part2">innovation</span></h2>
-	            <p data-i18n="modularity.description">Reduce complexity, vertically integrate, and build applications more efficiently with our open, thoroughly documented protocol and reference implementation, libraries and even applications. Build a proxy, mining monitoring software, a pool or efficient firmware.</p>
-	          </div>
+          <div class="modularity-text">
+            <h2 id="modularity-title"><span data-i18n="modularity.title.part1">Building blocks for</span> <span class="cyan" data-i18n="modularity.title.part2">innovation</span></h2>
+            <p data-i18n="modularity.description">Reduce complexity, vertically integrate, and build applications more efficiently with our open, thoroughly documented protocol and reference implementation, libraries and even applications. Build a proxy, mining monitoring software, a pool or efficient firmware.</p>
+          </div>
 
-          <!-- Building Blocks Visualization -->
+          <!-- Symmetric 3x3 Building Blocks Cube -->
           <div class="building-blocks">
-            <!-- Connection Lines SVG - Curved paths connecting center to modules -->
-            <svg class="connection-lines" viewBox="0 0 400 400" aria-hidden="true">
-              <!-- Top: Center to Rust Libraries - gentle S curve -->
-              <path class="connection-line" d="M200,152 C200,130 200,110 200,85" fill="none" />
-              <!-- Top-Right: Center to Reference Implementation - curved outward -->
-              <path class="connection-line" d="M248,168 C270,160 300,145 330,125" fill="none" />
-              <!-- Bottom-Right: Center to Reference Applications - curved outward -->
-              <path class="connection-line" d="M248,232 C270,240 300,255 330,275" fill="none" />
-              <!-- Bottom: Center to Language Bindings - gentle S curve -->
-              <path class="connection-line" d="M200,248 C200,270 200,290 200,315" fill="none" />
-              <!-- Bottom-Left: Center to Docker Support - curved outward -->
-              <path class="connection-line" d="M152,232 C130,240 100,255 70,275" fill="none" />
-              <!-- Top-Left: Center to Clear Specification - curved outward -->
-              <path class="connection-line" d="M152,168 C130,160 100,145 70,125" fill="none" />
-            </svg>
+            <!-- 1 (Top-Left): Clear Specification -->
+            <a class="mod-tile" href="/specification/00-abstract/" aria-label="Open the specification" data-i18n-aria-label="modularity.link.spec">
+              <svg class="mod-tile-arrow mod-tile-arrow--internal" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+              <svg class="mod-tile-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6"/>
+                <path d="M16 13H8"/>
+                <path d="M16 17H8"/>
+                <path d="M10 9H8"/>
+              </svg>
+              <span class="mod-tile-label" data-i18n="module.clear.specification">Clear Specification</span>
+            </a>
 
-            <!-- Center Hub - Stratum V2 -->
-            <div class="block-center">
-              <div class="block-icon block-icon-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                  <path d="M2 17l10 5 10-5"/>
-                  <path d="M2 12l10 5 10-5"/>
-                </svg>
-              </div>
-	              <span class="block-label" data-i18n="module.stratum.v2">Stratum V2</span>
-	            </div>
+            <!-- 2 (Top-Center): Rust Libraries -->
+            <a class="mod-tile" href="https://github.com/stratum-mining/stratum" target="_blank" rel="noopener noreferrer" aria-label="Explore Rust libraries on GitHub" data-i18n-aria-label="modularity.link.rust">
+              <svg class="mod-tile-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"/>
+                <path d="M7 17 17 7"/>
+              </svg>
+              <svg class="mod-tile-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span class="mod-tile-label" data-i18n="module.rust.libraries">Rust Libraries</span>
+            </a>
 
-            <!-- Module: Rust Libraries (Top) -->
-            <a class="block-module block-pos-top block-module-link" href="https://github.com/stratum-mining/stratum" target="_blank" rel="noopener noreferrer" aria-label="Explore Rust libraries on GitHub" data-i18n-aria-label="modularity.link.rust">
-              <div class="block-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"/>
-                  <polyline points="8 6 2 12 8 18"/>
-                </svg>
-              </div>
-	              <span class="block-label" data-i18n="module.rust.libraries">Rust Libraries</span>
-	            </a>
+            <!-- 3 (Top-Right): Reference Implementation -->
+            <a class="mod-tile" href="https://github.com/stratum-mining" target="_blank" rel="noopener noreferrer" aria-label="Explore the reference implementation on GitHub" data-i18n-aria-label="modularity.link.referenceImplementation">
+              <svg class="mod-tile-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"/>
+                <path d="M7 17 17 7"/>
+              </svg>
+              <svg class="mod-tile-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span class="mod-tile-label" data-i18n="module.reference.implementation">Reference Implementation</span>
+            </a>
 
-            <!-- Module: Reference Implementation (Top Right) -->
-            <a class="block-module block-pos-top-right block-module-link" href="https://github.com/stratum-mining" target="_blank" rel="noopener noreferrer" aria-label="Explore the reference implementation on GitHub" data-i18n-aria-label="modularity.link.referenceImplementation">
-              <div class="block-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                  <polyline points="22 4 12 14.01 9 11.01"/>
-                </svg>
-              </div>
-	              <span class="block-label" data-i18n="module.reference.implementation">Reference Implementation</span>
-	            </a>
+            <!-- 4 (Middle-Left): C Bindings -->
+            <a class="mod-tile mod-tile--binding" href="https://github.com/stratum-mining/sv2-ffi" target="_blank" rel="noopener noreferrer" aria-label="Explore C language bindings on GitHub" data-i18n-aria-label="modularity.link.bindingC">
+              <svg class="mod-tile-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"/>
+                <path d="M7 17 17 7"/>
+              </svg>
+              <span class="mod-tile-monogram" dir="ltr" aria-hidden="true">C</span>
+              <span class="mod-tile-label" data-i18n="module.c.bindings">C Bindings</span>
+            </a>
 
-            <!-- Module: Reference Applications (Bottom Right) -->
-            <a class="block-module block-pos-bottom-right block-module-link" href="https://github.com/stratum-mining/sv2-apps" target="_blank" rel="noopener noreferrer" aria-label="Explore reference applications on GitHub" data-i18n-aria-label="modularity.link.referenceApplications">
-              <div class="block-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                  <path d="M2 17l10 5 10-5"/>
-                  <path d="M2 12l10 5 10-5"/>
-                </svg>
-              </div>
-	              <span class="block-label" data-i18n="module.reference.applications">Reference Applications</span>
-	            </a>
+            <!-- 5 (Center): Stratum V2 Core Block -->
+            <div class="mod-tile mod-tile--center">
+              <svg class="mod-tile-center-icon" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+              <span class="mod-tile-label" data-i18n="module.stratum.v2">Stratum V2</span>
+            </div>
 
-            <!-- Module: Language Bindings (Bottom) -->
-            <a class="block-module block-pos-bottom block-module-link" href="https://github.com/stratum-mining/sv2-uniffi" target="_blank" rel="noopener noreferrer" aria-label="Explore language bindings on GitHub" data-i18n-aria-label="modularity.link.languageBindings">
-              <div class="block-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="2" y1="12" x2="22" y2="12"/>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                </svg>
-              </div>
-	              <span class="block-label" data-i18n="module.language.bindings">Language Bindings</span>
-	            </a>
+            <!-- 6 (Middle-Right): C++ Bindings -->
+            <a class="mod-tile mod-tile--binding" href="https://github.com/stratum-mining/sv2-uniffi/tree/main/cpp" target="_blank" rel="noopener noreferrer" aria-label="Explore C++ language bindings on GitHub" data-i18n-aria-label="modularity.link.bindingCpp">
+              <svg class="mod-tile-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"/>
+                <path d="M7 17 17 7"/>
+              </svg>
+              <span class="mod-tile-monogram" dir="ltr" aria-hidden="true">C++</span>
+              <span class="mod-tile-label" data-i18n="module.cpp.bindings">C++ Bindings</span>
+            </a>
 
-            <!-- Module: Docker Support (Bottom Left) -->
-            <a class="block-module block-pos-bottom-left block-module-link" href="https://hub.docker.com/u/stratumv2" target="_blank" rel="noopener noreferrer" aria-label="Explore Docker images on Docker Hub" data-i18n-aria-label="modularity.link.docker">
-              <div class="block-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                  <line x1="12" y1="22.08" x2="12" y2="12"/>
-                </svg>
-              </div>
-	              <span class="block-label" data-i18n="module.docker.support">Docker Support</span>
-	            </a>
+            <!-- 7 (Bottom-Left): Docker Support -->
+            <a class="mod-tile" href="https://hub.docker.com/u/stratumv2" target="_blank" rel="noopener noreferrer" aria-label="Explore Docker images on Docker Hub" data-i18n-aria-label="modularity.link.docker">
+              <svg class="mod-tile-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"/>
+                <path d="M7 17 17 7"/>
+              </svg>
+              <svg class="mod-tile-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+              <span class="mod-tile-label" data-i18n="module.docker.support">Docker Support</span>
+            </a>
 
-            <!-- Module: Clear Specification (Top Left) -->
-            <a class="block-module block-pos-top-left block-module-link" href="/specification/" aria-label="Open the specification" data-i18n-aria-label="modularity.link.spec">
-              <div class="block-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                  <path d="M14 2v6h6"/>
-                  <path d="M16 13H8"/>
-                  <path d="M16 17H8"/>
-                  <path d="M10 9H8"/>
-                </svg>
-              </div>
-	              <span class="block-label" data-i18n="module.clear.specification">Clear Specification</span>
-	            </a>
+            <!-- 8 (Bottom-Center): Python Bindings -->
+            <a class="mod-tile mod-tile--binding" href="https://github.com/stratum-mining/sv2-uniffi/tree/main/python" target="_blank" rel="noopener noreferrer" aria-label="Explore Python language bindings on GitHub" data-i18n-aria-label="modularity.link.bindingPython">
+              <svg class="mod-tile-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"/>
+                <path d="M7 17 17 7"/>
+              </svg>
+              <span class="mod-tile-monogram" dir="ltr" aria-hidden="true">Py</span>
+              <span class="mod-tile-label" data-i18n="module.python.bindings">Python Bindings</span>
+            </a>
 
+            <!-- 9 (Bottom-Right): Reference Applications -->
+            <a class="mod-tile" href="https://github.com/stratum-mining/sv2-apps" target="_blank" rel="noopener noreferrer" aria-label="Explore reference applications on GitHub" data-i18n-aria-label="modularity.link.referenceApplications">
+              <svg class="mod-tile-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"/>
+                <path d="M7 17 17 7"/>
+              </svg>
+              <svg class="mod-tile-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              <span class="mod-tile-label" data-i18n="module.reference.applications">Reference Applications</span>
+            </a>
           </div>
         </div>
       </div>
@@ -1376,7 +1387,7 @@
                 </div>
                 <div class="live-chart-ticks" data-live="ticks"></div>
               </div>
-              <p class="live-foot"><a class="live-link" dir="ltr" href="https://sv2blocks.com/" target="_blank" rel="noopener">sv2blocks ↗</a></p>
+              <p class="live-foot"><a class="live-link" dir="ltr" href="https://sv2blocks.com/" target="_blank" rel="noopener noreferrer">sv2blocks ↗</a></p>
             </div>
           </section>
           <section class="live-cell live-cell-board" data-live="board-card" aria-labelledby="live-board-title">
@@ -1391,7 +1402,7 @@
               <ol class="live-board-list" data-live="board" aria-label="Pools ranked by Stratum V2 blocks" data-i18n-aria-label="adoption.live.leaderboard"></ol>
               <!-- Plural forms for a pool's block count, read by the script. -->
               <span data-live="count-forms" data-i18n="adoption.live.count" hidden>one:{n} block|other:{n} blocks</span>
-              <p class="live-foot"><a class="live-link" dir="ltr" href="https://sv2blocks.com/" target="_blank" rel="noopener">sv2blocks ↗</a></p>
+              <p class="live-foot"><a class="live-link" dir="ltr" href="https://sv2blocks.com/" target="_blank" rel="noopener noreferrer">sv2blocks ↗</a></p>
             </div>
           </section>
         </div>
@@ -1419,7 +1430,7 @@
               <h3 data-i18n="adoption.category.hardware">Hardware & Firmware</h3>
             </div>
             <div class="adopters-list">
-              <a class="adopter-item" href="https://velaura.ai/products/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://velaura.ai/products/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/auradine.png" alt="Auradine" width="256" height="92" loading="lazy" decoding="async" />
                 </div>
@@ -1428,7 +1439,7 @@
                   <span class="adopter-desc" data-i18n="adopter.auradine.desc">SV2 native support across all ASICs via FluxOS</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://github.com/bitaxeorg/ESP-Miner/releases" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://github.com/bitaxeorg/ESP-Miner/releases" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/bitaxe-logo.svg" alt="Bitaxe" width="240" height="52" loading="lazy" decoding="async" class="bitaxe-logo" />
                 </div>
@@ -1437,7 +1448,7 @@
                   <span class="adopter-desc" data-i18n="adopter.bitaxe.desc">Native Stratum V2 firmware support</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://braiins.com/os-firmware" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://braiins.com/os-firmware" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/braiins-logo.svg" alt="BraiinsOS" width="240" height="87" loading="lazy" decoding="async" />
                 </div>
@@ -1446,7 +1457,7 @@
                   <span class="adopter-desc" data-i18n="adopter.braiinsos.desc">Native Stratum V2 firmware support</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://x.com/hash_bender/status/2122038009432506373" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://x.com/hash_bender/status/2122038009432506373" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/luxor-logo-dark.svg" alt="Luxor" width="121" height="26" loading="lazy" decoding="async" class="luxor-for-dark" />
                   <img src="/assets/logos/luxor-logo-light.svg" alt="Luxor" width="121" height="26" loading="lazy" decoding="async" class="luxor-for-light" />
@@ -1456,7 +1467,7 @@
                   <span class="adopter-desc" data-i18n="adopter.luxor.desc">Work in progress towards SV2 support</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://mujina.org/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://mujina.org/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/mujina-logo.svg" alt="Mujina" width="240" height="194" loading="lazy" decoding="async" />
                 </div>
@@ -1465,7 +1476,7 @@
                   <span class="adopter-desc" data-i18n="adopter.mujina.desc">Work in progress towards SV2 support</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://github.com/shufps/ESP-Miner-NerdQAxePlus/releases" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://github.com/shufps/ESP-Miner-NerdQAxePlus/releases" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/nerdaxe-logo-dark.png" alt="NerdAxe" width="240" height="52" loading="lazy" decoding="async" class="nerdaxe-for-dark" />
                   <img src="/assets/logos/nerdaxe-logo-light.png" alt="NerdAxe" width="240" height="52" loading="lazy" decoding="async" class="nerdaxe-for-light" />
@@ -1475,7 +1486,7 @@
                   <span class="adopter-desc" data-i18n="adopter.nerdaxe.desc">Native Stratum V2 firmware support</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://github.com/block/proto-fleet/pull/81" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://github.com/block/proto-fleet/pull/81" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/proto-logo.svg" alt="Proto" width="240" height="61" loading="lazy" decoding="async" class="proto-logo" />
                 </div>
@@ -1500,7 +1511,7 @@
               <h3 data-i18n="adoption.category.pools">Pools</h3>
             </div>
             <div class="adopters-list">
-              <a class="adopter-item" href="https://arkpool.org" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://arkpool.org" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo" aria-hidden="true">
                   <span class="ckpool-logo">AP</span>
                 </div>
@@ -1509,7 +1520,7 @@
                   <span class="adopter-desc" data-i18n="adopter.arkpool.desc">In production solo pool with Ark payouts</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://blitzpool.yourdevice.ch/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://blitzpool.yourdevice.ch/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/blitzpool-logo.svg" alt="Blitzpool" width="240" height="87" loading="lazy" decoding="async" />
                 </div>
@@ -1518,7 +1529,7 @@
                   <span class="adopter-desc" data-i18n="adopter.blitzpool.desc">In production solo pool</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://braiins.com/pool" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://braiins.com/pool" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/braiins-logo.svg" alt="Braiins Pool" width="240" height="87" loading="lazy" decoding="async" />
                 </div>
@@ -1527,7 +1538,7 @@
                   <span class="adopter-desc" data-i18n="adopter.braiinspool.desc">In production pool</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://solo.ckpool.org" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://solo.ckpool.org" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo" aria-hidden="true">
                   <span class="ckpool-logo">CK</span>
                 </div>
@@ -1536,7 +1547,7 @@
                   <span class="adopter-desc" data-i18n="adopter.ckpool.desc">In production solo pool</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://www.dmnd.work/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://www.dmnd.work/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/demand-logo.svg" alt="DMND" width="612" height="258" loading="lazy" decoding="async" />
                 </div>
@@ -1545,7 +1556,7 @@
                   <span class="adopter-desc" data-i18n="adopter.dmnd.desc">In production pool, enabling miner selected templates</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://x.com/FoundryServices/status/2121279504475709625" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://x.com/FoundryServices/status/2121279504475709625" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/foundry-logo-dark.png" alt="Foundry" width="240" height="74" loading="lazy" decoding="async" class="foundry-for-dark" />
                   <img src="/assets/logos/foundry-logo-light.png" alt="Foundry" width="240" height="74" loading="lazy" decoding="async" class="foundry-for-light" />
@@ -1555,7 +1566,7 @@
                   <span class="adopter-desc" data-i18n="adopter.foundry.desc">Work in progress towards SV2 support</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://x.com/MARAFoundation_/status/2122710678607679823" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://x.com/MARAFoundation_/status/2122710678607679823" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/mara-foundation-logo-dark.svg" alt="MARA Foundation" width="240" height="71" loading="lazy" decoding="async" class="marafoundation-for-dark" />
                   <img src="/assets/logos/mara-foundation-logo-light.svg" alt="MARA Foundation" width="240" height="71" loading="lazy" decoding="async" class="marafoundation-for-light" />
@@ -1565,7 +1576,7 @@
                   <span class="adopter-desc" data-i18n="adopter.marafoundation.desc">In production industrial solo miner</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://nexuspool.io/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://nexuspool.io/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/nexuspool-logo.png" alt="NexusPool" width="256" height="256" loading="lazy" decoding="async" class="nexuspool-logo" />
                 </div>
@@ -1574,7 +1585,7 @@
                   <span class="adopter-desc" data-i18n="adopter.nexuspool.desc">In production solo pool</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://web.public-pool.io/#/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://web.public-pool.io/#/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/public-pool-logo.svg" alt="Public Pool" width="1024" height="1024" loading="lazy" decoding="async" class="public-pool-logo" />
                 </div>
@@ -1583,7 +1594,7 @@
                   <span class="adopter-desc" data-i18n="adopter.publicpool.desc">In production solo pool</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://pyblock.xyz:8443" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://pyblock.xyz:8443" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/pyblock-pool-logo.svg" alt="PyBlock Pool" width="249" height="249" loading="lazy" decoding="async" class="pyblock-pool-logo" />
                 </div>
@@ -1592,7 +1603,7 @@
                   <span class="adopter-desc" data-i18n="adopter.pyblock.desc">In production solo pool</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://sv2.solo.cat/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://sv2.solo.cat/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/solo-cat-logo.png" alt="Solo Cat" width="300" height="254" loading="lazy" decoding="async" class="solo-cat-logo" />
                 </div>
@@ -1601,7 +1612,7 @@
                   <span class="adopter-desc" data-i18n="adopter.solocat.desc">In production solo pool</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://splashpool.us/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://splashpool.us/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/splash-pool-logo.svg" alt="Splash Pool" width="64" height="64" loading="lazy" decoding="async" class="splash-pool-logo" />
                 </div>
@@ -1612,7 +1623,8 @@
               </a>
               <div class="adopter-item">
                 <div class="adopter-logo">
-                  <img src="/assets/logos/sv2-icon.svg" alt="SRI Community Pool" width="52" height="52" loading="lazy" decoding="async" class="sv2-icon" />
+                  <img src="/assets/logos/sv2-icon.svg" alt="SRI Community Pool" width="52" height="52" loading="lazy" decoding="async" class="sv2-icon-for-dark" />
+                  <img src="/assets/logos/sv2-icon-light.svg" alt="SRI Community Pool" width="52" height="52" loading="lazy" decoding="async" class="sv2-icon-for-light" />
                 </div>
                 <div class="adopter-info">
                   <span class="adopter-name">SRI Community Pool</span>
@@ -1634,7 +1646,7 @@
               <h3 data-i18n="adoption.category.testing">Software & Research</h3>
             </div>
             <div class="adopters-list">
-              <a class="adopter-item" href="https://apps.umbrel.com/app/bassin" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://apps.umbrel.com/app/bassin" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/bassin-logo.png" alt="Bassin" width="256" height="256" loading="lazy" decoding="async" class="bassin-logo" />
                 </div>
@@ -1643,7 +1655,7 @@
                   <span class="adopter-desc" data-i18n="adopter.bassin.desc">Self-hosted solo pool app for Umbrel with SV2 support</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://hashpower.braiins.com/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://hashpower.braiins.com/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/braiins-hashrate-logo.png" alt="Braiins Hashrate" width="256" height="256" loading="lazy" decoding="async" class="braiins-hashrate-logo" />
                 </div>
@@ -1652,7 +1664,7 @@
                   <span class="adopter-desc" data-i18n="adopter.braiinshashrate.desc">Hashrate marketplace supporting SV2-compatible pools</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://ocean.xyz/docs/ocean-sv2" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://ocean.xyz/docs/ocean-sv2" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/datum-logo.svg" alt="DATUM Gateway" width="28" height="33" loading="lazy" decoding="async" class="datum-logo" />
                 </div>
@@ -1661,7 +1673,7 @@
                   <span class="adopter-desc" data-i18n="adopter.datumgateway.desc">Technical preview of Stratum V2 support</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://www.hashlabs.io/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://www.hashlabs.io/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/hashlabs-logo.svg" alt="Hashlabs" width="240" height="87" loading="lazy" decoding="async" />
                 </div>
@@ -1670,7 +1682,7 @@
                   <span class="adopter-desc" data-i18n="adopter.hashlabs.desc">Site of the head-to-head V1 vs V2 test</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://www.plutomining.io/" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://www.plutomining.io/" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/pluto-logo.svg" alt="Pluto Mining" width="256" height="256" loading="lazy" decoding="async" class="pluto-logo" />
                 </div>
@@ -1679,7 +1691,7 @@
                   <span class="adopter-desc" data-i18n="adopter.pluto.desc">Working on mining management software implementing SV2 compatibility</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://github.com/0xf0xx0/pogolo#readme" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://github.com/0xf0xx0/pogolo#readme" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/pogolo-logo.svg" alt="pogolo" width="653" height="653" loading="lazy" decoding="async" class="pogolo-logo" />
                 </div>
@@ -1688,7 +1700,7 @@
                   <span class="adopter-desc" data-i18n="adopter.pogolo.desc">In production LAN solo pool</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://x.com/AbdelStark/status/1935354385795592491" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://x.com/AbdelStark/status/1935354385795592491" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/starkware-logo.svg" alt="StarkWare" width="80" height="80" loading="lazy" decoding="async" />
                 </div>
@@ -1697,7 +1709,7 @@
                   <span class="adopter-desc" data-i18n="adopter.starkware.desc">Developed a zero-knowledge-proof prototype built on Stratum V2</span>
                 </div>
               </a>
-              <a class="adopter-item" href="https://apps.umbrel.com/app/sv2-ui" target="_blank" rel="noopener">
+              <a class="adopter-item" href="https://apps.umbrel.com/app/sv2-ui" target="_blank" rel="noopener noreferrer">
                 <div class="adopter-logo">
                   <img src="/assets/logos/umbrel-logo.svg" alt="Umbrel" width="96" height="96" loading="lazy" decoding="async" class="umbrel-logo" />
                 </div>
@@ -1752,12 +1764,11 @@
           <h3 data-i18n="workinggroup.title">About the Working Group</h3>
           <p data-i18n="workinggroup.description">The Stratum V2 Working Group is community-governed and independent of any single entity. We foster ecosystem collaboration to drive permissionless innovation in Bitcoin mining.</p>
           <div class="working-group-links">
-            <a href="https://stratumprotocol.org/specification" class="wg-link outline" target="_blank" rel="noopener noreferrer">
+            <a href="/specification/00-abstract/" class="wg-link outline">
               <span data-i18n="workinggroup.viewspec">View Specifications</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"></path>
-                <path d="m21 3-9 9"></path>
-                <path d="M15 3h6v6"></path>
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
               </svg>
             </a>
           </div>

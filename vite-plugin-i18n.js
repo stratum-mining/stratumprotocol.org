@@ -64,10 +64,19 @@ function translateAttribute(html, translations, markerAttr, targetAttr) {
  * Replace data-i18n attributes with translated content
  */
 function translateHtml(html, translations, locale, rtlLocales = new Set()) {
-  const dir = rtlLocales.has(locale) ? 'rtl' : 'ltr';
+  const isRtl = rtlLocales.has(locale);
+  const dir = isRtl ? 'rtl' : 'ltr';
 
   // Update lang/dir attributes on <html>
   html = html.replace(/<html\b[^>]*>/, `<html lang="${locale}" dir="${dir}">`);
+
+  // Load Noto Sans Arabic only on RTL locales so non-Arabic pages skip 4 Arabic font weights.
+  if (isRtl) {
+    html = html.replace(
+      /(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)&display=swap"/,
+      '$1&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"'
+    );
+  }
 
   // Replace content of elements with data-i18n attribute
   // Pattern: <tag data-i18n="key">content</tag>
@@ -117,7 +126,7 @@ function addHreflangLinks(html, locales) {
 
   // Insert before </head>
   html = html.replace(
-    '</head>',
+    /[ \t]*<\/head>/,
     `    ${hreflangLinks}\n    ${defaultLink}\n  </head>`
   );
 

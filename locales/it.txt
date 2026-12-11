@@ -184,6 +184,9 @@ modularity.link.rust = Esplora le librerie Rust su GitHub
 modularity.link.referenceImplementation = Esplora la reference implementation su GitHub
 modularity.link.referenceApplications = Esplora le applicazioni di riferimento su GitHub
 modularity.link.languageBindings = Esplora i binding linguistici su GitHub
+modularity.link.bindingC = Esplora i binding C su GitHub
+modularity.link.bindingCpp = Esplora i binding C++ su GitHub
+modularity.link.bindingPython = Esplora i binding Python su GitHub
 modularity.link.docker = Esplora le immagini Docker su Docker Hub
 modularity.link.spec = Apri le specifiche
 
@@ -193,6 +196,9 @@ module.rust.libraries = Librerie Rust
 module.reference.implementation = Implementazione di riferimento
 module.reference.applications = Applicazioni di riferimento
 module.language.bindings = Binding linguistici
+module.c.bindings = Binding C
+module.cpp.bindings = Binding C++
+module.python.bindings = Binding Python
 module.docker.support = Supporto Docker
 module.clear.specification = Specifiche chiare
 

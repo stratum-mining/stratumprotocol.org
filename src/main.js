@@ -95,7 +95,15 @@ async function initDevTranslations() {
 
   const locale = getLocaleFromPathname(window.location.pathname);
   document.documentElement.lang = locale;
-  document.documentElement.dir = I18N_RTL_LOCALES.has(locale) ? 'rtl' : 'ltr';
+  const isRtl = I18N_RTL_LOCALES.has(locale);
+  document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+  if (isRtl && !document.querySelector('link[data-arabic-font]')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.dataset.arabicFont = 'true';
+    link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap';
+    document.head.appendChild(link);
+  }
   if (locale === 'en') return;
 
   try {
@@ -203,9 +211,28 @@ function initThemeToggle() {
 function initSv2BlocksWidgets() {
   const container = document.querySelector('[data-sv2blocks]');
   if (!container) return;
-  import('./sv2blocks-live.js')
-    .then((module) => module.initSv2BlocksLive(container))
-    .catch(() => {});
+
+  const load = () => {
+    import('./sv2blocks-live.js')
+      .then((module) => module.initSv2BlocksLive(container))
+      .catch(() => {});
+  };
+
+  const section = container.closest('section') || container;
+  if (!('IntersectionObserver' in window)) {
+    load();
+    return;
+  }
+
+  let loaded = false;
+  const observer = new IntersectionObserver((entries) => {
+    if (loaded || !entries.some((entry) => entry.isIntersecting)) return;
+    loaded = true;
+    observer.disconnect();
+    load();
+  }, { rootMargin: '400px 0px' });
+
+  observer.observe(section);
 }
 
 // ====================================
@@ -376,82 +403,69 @@ function initComparisonSliders() {
   const sliders = document.querySelectorAll('.comparison-slider');
   if (sliders.length === 0) return;
 
-  let activeSlider = null;
-
-  // Single global mouseup listener (prevents memory leak)
-  document.addEventListener('mouseup', () => {
-    activeSlider = null;
-  });
-
-  sliders.forEach(slider => {
+  sliders.forEach((slider) => {
     const v1Layer = slider.querySelector('.comparison-v1');
     const handle = slider.querySelector('.slider-handle');
+    if (!v1Layer || !handle) return;
 
-    // Update container width on resize and set CSS variable
     function updateContainerWidth() {
-      // Set the CSS variable for the V1 content fixed width
-      slider.style.setProperty('--slider-container-width', `${slider.offsetWidth}px`);
+      const width = slider.offsetWidth;
+      if (width > 0) {
+        slider.style.setProperty('--slider-container-width', `${width}px`);
+      }
     }
 
-    const resizeObserver = new ResizeObserver(() => {
-      updateContainerWidth();
-    });
-    resizeObserver.observe(slider);
-
-    // Initial setup
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateContainerWidth).observe(slider);
+    }
     updateContainerWidth();
-    updateSliderPosition(50);
 
     function updateSliderPosition(percent) {
       v1Layer.style.width = `${percent}%`;
       handle.style.left = `${percent}%`;
     }
 
+    updateSliderPosition(50);
+
     function handleMove(clientX) {
       const rect = slider.getBoundingClientRect();
+      if (rect.width <= 0) return;
       const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
-      const percent = (x / rect.width) * 100;
-      updateSliderPosition(percent);
+      updateSliderPosition((x / rect.width) * 100);
     }
 
-    // Throttle high-frequency move handlers to animation frames
+    let dragging = false;
     let rafPending = false;
-    function throttledMove(clientX) {
-      if (rafPending) return;
-      rafPending = true;
-      requestAnimationFrame(() => {
-        handleMove(clientX);
-        rafPending = false;
-      });
-    }
+    let latestX = 0;
 
-    // Mouse events
-    slider.addEventListener('mousedown', (e) => {
-      activeSlider = slider;
+    slider.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      dragging = true;
+      slider.setPointerCapture?.(e.pointerId);
       handleMove(e.clientX);
     });
 
-    slider.addEventListener('mousemove', (e) => {
-      if (activeSlider === slider) {
-        throttledMove(e.clientX);
+    slider.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      latestX = e.clientX;
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        handleMove(latestX);
+        rafPending = false;
+      });
+    });
+
+    const stopDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (slider.hasPointerCapture?.(e.pointerId)) {
+        slider.releasePointerCapture(e.pointerId);
       }
-    });
+    };
 
-    // Touch events
-    slider.addEventListener('touchstart', (e) => {
-      activeSlider = slider;
-      handleMove(e.touches[0].clientX);
-    });
-
-    slider.addEventListener('touchmove', (e) => {
-      if (activeSlider === slider) {
-        throttledMove(e.touches[0].clientX);
-      }
-    });
-
-    slider.addEventListener('touchend', () => {
-      activeSlider = null;
-    });
+    slider.addEventListener('pointerup', stopDrag);
+    slider.addEventListener('pointercancel', stopDrag);
   });
 }
 
@@ -669,16 +683,6 @@ function initSupporterTabsWhenVisible() {
 }
 
 // ====================================
-// CURRENT YEAR
-// ====================================
-function initCurrentYear() {
-  const yearElement = document.getElementById('current-year');
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-}
-
-// ====================================
 // CLIPBOARD UTILITY
 // ====================================
 async function copyToClipboard(text) {
@@ -686,8 +690,6 @@ async function copyToClipboard(text) {
     await navigator.clipboard.writeText(text);
     return;
   }
-  // Modern browsers all support navigator.clipboard
-  // If we reach here, clipboard access is likely blocked by permissions
   throw new Error('Clipboard API not available');
 }
 
@@ -802,7 +804,7 @@ function initGlobalClickHandler() {
 }
 
 // ====================================
-// IMAGE LIGHTBOX (BLOG + SPEC)
+// IMAGE LIGHTBOX (LAZY: BLOG + SPEC)
 // ====================================
 let lightboxOverlay = null;
 let lightboxImage = null;
@@ -811,8 +813,60 @@ let lightboxCloseButton = null;
 let previousBodyOverflow = null;
 let previousFocusElement = null;
 
+function ensureLightbox() {
+  if (lightboxOverlay) return;
+
+  lightboxOverlay = document.querySelector('.lightbox-overlay');
+  if (!lightboxOverlay) {
+    lightboxOverlay = document.createElement('div');
+    lightboxOverlay.className = 'lightbox-overlay';
+    lightboxOverlay.setAttribute('role', 'dialog');
+    lightboxOverlay.setAttribute('aria-modal', 'true');
+    lightboxOverlay.setAttribute('aria-label', 'Image preview');
+    lightboxOverlay.tabIndex = -1;
+    lightboxOverlay.innerHTML = `
+      <button type="button" class="lightbox-close" aria-label="Close image preview"></button>
+      <div class="lightbox-content">
+        <img class="lightbox-image" src="" alt="" />
+        <div class="lightbox-caption" aria-live="polite"></div>
+      </div>
+    `;
+    document.body.appendChild(lightboxOverlay);
+  }
+
+  lightboxImage = lightboxOverlay.querySelector('.lightbox-image');
+  lightboxCaption = lightboxOverlay.querySelector('.lightbox-caption');
+  lightboxCloseButton = lightboxOverlay.querySelector('.lightbox-close');
+
+  lightboxCloseButton?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeLightbox();
+  });
+
+  lightboxOverlay.addEventListener('click', (e) => {
+    if (e.target === lightboxOverlay) {
+      closeLightbox();
+    }
+  });
+
+  lightboxOverlay.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && lightboxCloseButton) {
+      e.preventDefault();
+      lightboxCloseButton.focus();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightboxOverlay?.classList.contains('active')) {
+      e.preventDefault();
+      closeLightbox();
+    }
+  });
+}
+
 function openLightbox(imgSrc, imgAlt) {
-  if (!imgSrc || !lightboxOverlay) return;
+  if (!imgSrc) return;
+  ensureLightbox();
 
   lightboxImage.src = imgSrc;
   lightboxImage.alt = imgAlt || '';
@@ -844,63 +898,11 @@ function closeLightbox() {
   }
   previousFocusElement = null;
 
-  // Clear image after transition
   setTimeout(() => {
     if (lightboxOverlay && !lightboxOverlay.classList.contains('active')) {
       lightboxImage.src = '';
     }
   }, 300);
-}
-
-function initImageLightbox() {
-  // Create lightbox overlay if it doesn't exist
-  lightboxOverlay = document.querySelector('.lightbox-overlay');
-
-  if (!lightboxOverlay) {
-    lightboxOverlay = document.createElement('div');
-    lightboxOverlay.className = 'lightbox-overlay';
-    lightboxOverlay.setAttribute('role', 'dialog');
-    lightboxOverlay.setAttribute('aria-modal', 'true');
-    lightboxOverlay.setAttribute('aria-label', 'Image preview');
-    lightboxOverlay.tabIndex = -1;
-    lightboxOverlay.innerHTML = `
-      <button type="button" class="lightbox-close" aria-label="Close image preview"></button>
-      <div class="lightbox-content">
-        <img class="lightbox-image" src="" alt="" />
-        <div class="lightbox-caption" aria-live="polite"></div>
-      </div>
-    `;
-    document.body.appendChild(lightboxOverlay);
-  }
-
-  lightboxImage = lightboxOverlay.querySelector('.lightbox-image');
-  lightboxCaption = lightboxOverlay.querySelector('.lightbox-caption');
-  lightboxCloseButton = lightboxOverlay.querySelector('.lightbox-close');
-
-  // Close lightbox on close button click
-  lightboxCloseButton?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    closeLightbox();
-  });
-
-  // Close on overlay click
-  lightboxOverlay.addEventListener('click', (e) => {
-    if (e.target === lightboxOverlay) {
-      closeLightbox();
-    }
-  });
-
-  lightboxOverlay.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeLightbox();
-      return;
-    }
-    if (e.key === 'Tab' && lightboxCloseButton) {
-      e.preventDefault();
-      lightboxCloseButton.focus();
-    }
-  });
 }
 
 // ====================================
@@ -959,6 +961,12 @@ function initMobileMenu() {
 
   backdrop?.addEventListener('click', closeMenu);
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('active') && !lightboxOverlay?.classList.contains('active')) {
+      closeMenu();
+    }
+  });
+
   // Close menu when resizing to desktop (debounced to avoid layout thrashing)
   let resizeTimer;
   window.addEventListener('resize', () => {
@@ -969,34 +977,6 @@ function initMobileMenu() {
         closeMenu();
       }
     });
-  });
-}
-
-// ====================================
-// UNIFIED KEYBOARD HANDLER
-// ====================================
-function initGlobalKeyboardHandler() {
-  const menu = document.getElementById('mobile-menu');
-  const toggle = document.getElementById('mobile-menu-toggle');
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-
-    // Close lightbox
-    if (lightboxOverlay?.classList.contains('active')) {
-      closeLightbox();
-      return;
-    }
-
-    // Close mobile menu
-    if (menu?.classList.contains('active')) {
-      menu.classList.remove('active');
-      toggle?.classList.remove('active');
-      toggle?.setAttribute('aria-expanded', 'false');
-      toggle?.setAttribute('aria-label', toggle.getAttribute('data-open-label') || 'Open navigation menu');
-      document.body.classList.remove('mobile-menu-open');
-      document.body.style.overflow = '';
-    }
   });
 }
 
@@ -1016,11 +996,7 @@ function initActiveNavLink() {
   if (!targetHref) return;
 
   document.querySelectorAll('.navbar-links a, .mobile-menu-nav a').forEach((link) => {
-    if (link.getAttribute('href') === targetHref) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
+    link.classList.toggle('active', link.getAttribute('href') === targetHref);
   });
 }
 
@@ -1029,26 +1005,28 @@ function initActiveNavLink() {
 // ====================================
 function initNavAnchors() {
   const path = window.location.pathname;
-  const isContentPage = path.startsWith('/blog') || path.startsWith('/specification');
-
-  if (isContentPage) return;
+  if (path.startsWith('/blog') || path.startsWith('/specification')) return;
 
   document.querySelectorAll('.navbar-links a[href^="/#"], .mobile-menu-nav a[href^="/#"]').forEach((link) => {
     const href = link.getAttribute('href');
-    if (!href) return;
-    link.setAttribute('href', href.replace('/#', '#'));
+    if (href) link.setAttribute('href', href.replace('/#', '#'));
   });
 }
 
 // ====================================
-// INITIALIZE ALL
+// START MINING OS SWITCHER
 // ====================================
-function runWhenIdle(callback, timeout = 2000) {
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(() => callback(), { timeout });
-  } else {
-    setTimeout(callback, 1000);
-  }
+function bindToggleTabs(tabs, onSelect) {
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        const isCurrent = t === tab;
+        t.classList.toggle('active', isCurrent);
+        t.setAttribute('aria-pressed', String(isCurrent));
+      });
+      onSelect(tab);
+    });
+  });
 }
 
 function initStartMiningOSSwitcher() {
@@ -1076,7 +1054,6 @@ function initStartMiningOSSwitcher() {
     const dataKey = activeOs === 'linux' ? 'linux'
       : activeOs === 'windows' ? `windows-${activeShell}`
       : `macos-${activeRuntime}`;
-    // dataset uses camelCase: data-macos-docker → macosDocker
     const camelKey = dataKey.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
     const cmd = commandCode.dataset[camelKey];
     if (!cmd) return;
@@ -1084,67 +1061,33 @@ function initStartMiningOSSwitcher() {
     copyBtn.dataset.copyText = cmd;
   }
 
-  osTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      osTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
-      tab.classList.add('active');
-      tab.setAttribute('aria-pressed', 'true');
-      updateFlowState(tab.dataset.os);
-      updateCommand();
-    });
+  bindToggleTabs(osTabs, (tab) => {
+    updateFlowState(tab.dataset.os);
+    updateCommand();
   });
-
-  runtimeTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      runtimeTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
-      tab.classList.add('active');
-      tab.setAttribute('aria-pressed', 'true');
-      updateCommand();
-    });
-  });
-
-  shellTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      shellTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
-      tab.classList.add('active');
-      tab.setAttribute('aria-pressed', 'true');
-      updateCommand();
-    });
-  });
+  bindToggleTabs(runtimeTabs, updateCommand);
+  bindToggleTabs(shellTabs, updateCommand);
 
   updateFlowState(flow.querySelector('.os-tab.active')?.dataset.os);
   updateCommand();
 }
 
-function runAfterLoad(callback) {
-  if (document.readyState === 'complete') {
-    callback();
-    return;
-  }
-  window.addEventListener('load', callback, { once: true });
-}
-
+// ====================================
+// INITIALIZE ALL
+// ====================================
 document.addEventListener('DOMContentLoaded', () => {
   initDevTranslations();
   initLanguageSwitcher();
   initNavAnchors();
   initActiveNavLink();
   initMobileMenu();
-
-  runAfterLoad(() => {
-    runWhenIdle(() => {
-      initThemeToggle();
-      initSv2BlocksWidgets();
-      initGlobalClickHandler();
-      initGlobalKeyboardHandler();
-      initFeatureTabs();
-      initCarousel('.profit-carousel');
-      initCarousel('.autonomy-carousel');
-      initComparisonSliders();
-      initSupporterTabsWhenVisible();
-      initStartMiningOSSwitcher();
-      initCurrentYear();
-      initImageLightbox();
-    }, 4000);
-  });
+  initThemeToggle();
+  initGlobalClickHandler();
+  initFeatureTabs();
+  initCarousel('.profit-carousel');
+  initCarousel('.autonomy-carousel');
+  initComparisonSliders();
+  initStartMiningOSSwitcher();
+  initSv2BlocksWidgets();
+  initSupporterTabsWhenVisible();
 });
