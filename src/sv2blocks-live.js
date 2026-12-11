@@ -1,16 +1,17 @@
 // Live Stratum V2 block stats for the Adoption section: the block count with its growth chart, and
 // the pool leaderboard. Both are drawn from the data file sv2blocks.com publishes every few minutes.
 //
-// The browser reads that file from this site's own address. The host passes the request on to
-// sv2blocks.com (public/_redirects in production, the dev-server proxy in vite.config.js), so a
-// visitor's browser never contacts another domain and nothing is framed. Filters and privacy
-// settings that block third-party frames or unfamiliar domains therefore leave the stats alone.
+// The browser first reads that file from this site's own address. When the host proxies it to
+// sv2blocks.com (public/_redirects on Netlify, the dev-server proxy in vite.config.js), a
+// visitor's browser never contacts another domain and nothing is framed. On static hosts that do
+// not support _redirects (such as GitHub Pages), it falls back to fetching sv2blocks.com directly.
 //
 // Loaded on demand by src/main.js. Pool names come from miners, so text is only ever set as text,
 // never as HTML. If the data cannot be read, the section stays hidden.
 import './sv2blocks-live.css';
 
 const DATA_URL = import.meta.env?.VITE_SV2BLOCKS_DATA || '/sv2blocks-data/summary.json';
+const FALLBACK_DATA_URL = import.meta.env?.VITE_SV2BLOCKS_DATA ? null : 'https://sv2blocks.com/data/summary.json';
 const REFRESH_MS = 5 * 60 * 1000;
 const BOARD_SIZE = 5;
 const MAX_BLOCKS = 200000;
@@ -319,14 +320,28 @@ export function initSv2BlocksLive(container) {
     container.hidden = false;
   }
 
+  let activeUrl = DATA_URL;
+
+  async function fetchSummary(url) {
+    const response = await fetch(url, { cache: 'no-cache', credentials: 'omit' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const next = parseSummary(await response.json());
+    if (!next) throw new Error('Unexpected data format');
+    return next;
+  }
+
   async function refresh() {
     if (loading) return;
     loading = true;
     try {
-      const response = await fetch(DATA_URL, { cache: 'no-cache', credentials: 'omit' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const next = parseSummary(await response.json());
-      if (!next) throw new Error('Unexpected data format');
+      let next;
+      try {
+        next = await fetchSummary(activeUrl);
+      } catch (error) {
+        if (!FALLBACK_DATA_URL || activeUrl === FALLBACK_DATA_URL) throw error;
+        next = await fetchSummary(FALLBACK_DATA_URL);
+        activeUrl = FALLBACK_DATA_URL;
+      }
       const changed = !summary || next.updatedAt !== summary.updatedAt || next.tip !== summary.tip;
       summary = next;
       if (changed) render();
