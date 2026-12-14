@@ -3688,6 +3688,7 @@ a.adopter-item {
 }
 
 /* Full-color adoption logos: cancel global invert in both modes */
+.adopter-logo .atlaspool-logo,
 .adopter-logo .bassin-logo,
 .adopter-logo .braiins-hashrate-logo,
 .adopter-logo .datum-logo,

@@ -228,6 +228,7 @@ adopter.mujina.desc = Ведётся работа по поддержке SV2
 adopter.nerdaxe.desc = Нативная поддержка Stratum V2 в прошивке
 adopter.bitaxe.desc = Нативная поддержка Stratum V2 в прошивке
 adopter.braiinspool.desc = Пул в продакшене
+adopter.atlaspool.desc = Соло-пул в продакшене
 adopter.blitzpool.desc = Соло-пул в продакшене
 adopter.ckpool.desc = Соло-пул в продакшене
 adopter.sripool.desc = Сольный и пуловый майнинг с пользовательскими шаблонами, только для тестирования
