@@ -228,6 +228,7 @@ adopter.mujina.desc = Trabajo en curso hacia el soporte de SV2
 adopter.nerdaxe.desc = Soporte nativo de firmware Stratum V2
 adopter.bitaxe.desc = Soporte nativo de firmware Stratum V2
 adopter.braiinspool.desc = Pool en producción
+adopter.atlaspool.desc = Pool solo en producción
 adopter.blitzpool.desc = Pool solo en producción
 adopter.ckpool.desc = Pool solo en producción
 adopter.sripool.desc = Minería en solitario y en grupo con plantillas personalizadas, solo para pruebas
