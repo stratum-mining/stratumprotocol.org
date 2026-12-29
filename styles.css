@@ -3677,12 +3677,14 @@ a.adopter-item {
   filter: none;
 }
 
-/* Bitaxe & Proto: dark logos — invert in dark mode, cancel global invert in light mode */
+/* Bitaxe, Molepool & Proto: dark logos — invert in dark mode, cancel global invert in light mode */
 .dark .adopter-logo .bitaxe-logo,
+.dark .adopter-logo .molepool-logo,
 .dark .adopter-logo .proto-logo {
   filter: invert(1);
 }
 :root:not(.dark) .adopter-logo .bitaxe-logo,
+:root:not(.dark) .adopter-logo .molepool-logo,
 :root:not(.dark) .adopter-logo .proto-logo {
   filter: none;
 }
