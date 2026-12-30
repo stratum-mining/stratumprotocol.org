@@ -239,6 +239,7 @@ adopter.publicpool.desc = 生产环境单人矿池
 adopter.pyblock.desc = 生产环境单人矿池
 adopter.solocat.desc = 生产环境单人矿池
 adopter.splashpool.desc = 生产环境单人矿池
+adopter.warppool.desc = 生产环境单人矿池
 adopter.luxos.desc = 原生 Stratum V2 固件支持
 adopter.luxorpool.desc = 生产环境矿池
 adopter.commander.desc = 支持 Stratum V2 的挖矿管理软件

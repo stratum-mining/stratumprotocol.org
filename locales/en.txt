@@ -240,6 +240,7 @@ adopter.publicpool.desc = In production solo pool
 adopter.pyblock.desc = In production solo pool
 adopter.solocat.desc = In production solo pool
 adopter.splashpool.desc = In production solo pool
+adopter.warppool.desc = In production solo pool
 adopter.luxos.desc = Native Stratum V2 firmware support
 adopter.luxorpool.desc = In production pool
 adopter.commander.desc = Mining management software with Stratum V2 support

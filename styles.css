@@ -3702,7 +3702,8 @@ a.adopter-item {
 .adopter-logo .pluto-logo,
 .adopter-logo .solo-cat-logo,
 .adopter-logo .splash-pool-logo,
-.adopter-logo .umbrel-logo {
+.adopter-logo .umbrel-logo,
+.adopter-logo .warppool-logo {
   filter: none !important;
 }
 
