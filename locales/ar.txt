@@ -239,6 +239,7 @@ adopter.publicpool.desc = مجمّع منفرد يعمل في الإنتاج
 adopter.pyblock.desc = مجمّع منفرد يعمل في الإنتاج
 adopter.solocat.desc = مجمّع منفرد يعمل في الإنتاج
 adopter.splashpool.desc = مجمّع منفرد يعمل في الإنتاج
+adopter.warppool.desc = مجمّع منفرد يعمل في الإنتاج
 adopter.luxos.desc = دعم أصلي لبرنامج Stratum V2 الثابت
 adopter.luxorpool.desc = مجمّع يعمل في الإنتاج
 adopter.commander.desc = برنامج إدارة تعدين مع دعم Stratum V2

@@ -239,6 +239,7 @@ adopter.publicpool.desc = Соло-пул в продакшене
 adopter.pyblock.desc = Соло-пул в продакшене
 adopter.solocat.desc = Соло-пул в продакшене
 adopter.splashpool.desc = Соло-пул в продакшене
+adopter.warppool.desc = Соло-пул в продакшене
 adopter.luxos.desc = Нативная поддержка Stratum V2 в прошивке
 adopter.luxorpool.desc = Пул в продакшене
 adopter.commander.desc = ПО для управления майнингом с поддержкой Stratum V2
