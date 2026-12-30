@@ -1,0 +1,27 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D8FF33"/>
+      <stop offset="0.5" stop-color="#CCFF00"/>
+      <stop offset="1" stop-color="#9EE000"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#CCFF00" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#CCFF00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="#0A0A0C"/>
+  <circle cx="256" cy="256" r="200" fill="url(#halo)"/>
+
+  <path d="M60 256 H196 L226 214 L258 118 L306 398 L338 236 L360 256 H452"
+        fill="none" stroke="url(#lime)" stroke-width="26"
+        stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <circle cx="258" cy="118" r="30" fill="#CCFF00" opacity="0.25"/>
+  <circle cx="258" cy="118" r="17" fill="#EAFFA6" filter="url(#glow)"/>
+</svg>

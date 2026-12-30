@@ -248,6 +248,7 @@ adopter.arkpool.desc = Solo pool in produzione con pagamenti Ark
 adopter.marafoundation.desc = Solo miner industriale in produzione
 adopter.bassin.desc = App di solo pool self-hosted per Umbrel con supporto SV2
 adopter.braiinshashrate.desc = Marketplace di hashrate per pool compatibili con SV2
+adopter.livehashrate.desc = Marketplace di hashrate per pool compatibili con SV2
 adopter.datumgateway.desc = Anteprima tecnica del supporto Stratum V2
 adopter.hashlabs.desc = Sito del confronto diretto tra V1 e V2
 adopter.starkware.desc = Sviluppato un prototipo zero-knowledge-proof basato su Stratum V2
