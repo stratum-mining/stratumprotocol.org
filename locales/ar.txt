@@ -233,6 +233,7 @@ adopter.blitzpool.desc = مجمّع منفرد يعمل في الإنتاج
 adopter.ckpool.desc = مجمّع منفرد يعمل في الإنتاج
 adopter.sripool.desc = تعدين منفرد وجماعي مع قوالب مخصصة، للاختبار فقط
 adopter.dmnd.desc = مجمّع يعمل في الإنتاج مع تمكين قوالب يختارها المعدّنون
+adopter.mininghashpool.desc = مجمّعا تعدين Bitcoin منفرد وPPLNS بدفع مباشر من coinbase يعملان في الإنتاج، دون Job Declaration
 adopter.molepool.desc = مجمّع منفرد يعمل في الإنتاج
 adopter.nexuspool.desc = مجمّع منفرد يعمل في الإنتاج
 adopter.publicpool.desc = مجمّع منفرد يعمل في الإنتاج
