@@ -233,6 +233,7 @@ adopter.blitzpool.desc = 生产环境单人矿池
 adopter.ckpool.desc = 生产环境单人矿池
 adopter.sripool.desc = 支持独立与矿池挖矿及自定义模板，仅限测试
 adopter.dmnd.desc = 生产环境矿池，支持矿工选择模板
+adopter.mininghashpool.desc = 已上线的 Bitcoin 单人矿池和直接 coinbase 支付的 PPLNS 矿池，不支持 Job Declaration
 adopter.molepool.desc = 生产环境单人矿池
 adopter.nexuspool.desc = 生产环境单人矿池
 adopter.publicpool.desc = 生产环境单人矿池

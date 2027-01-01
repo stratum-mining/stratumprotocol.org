@@ -233,6 +233,7 @@ adopter.blitzpool.desc = Pool solo en producción
 adopter.ckpool.desc = Pool solo en producción
 adopter.sripool.desc = Minería en solitario y en grupo con plantillas personalizadas, solo para pruebas
 adopter.dmnd.desc = Pool en producción con plantillas seleccionadas por mineros
+adopter.mininghashpool.desc = Pools Bitcoin solo y PPLNS con coinbase directa en producción, sin Job Declaration
 adopter.molepool.desc = Pool solo en producción
 adopter.nexuspool.desc = Pool solo en producción
 adopter.publicpool.desc = Pool solo en producción
